@@ -30,6 +30,7 @@
   "scripts": {
     "dev": "remotion studio",
     "make": "node scripts/make.mjs",
+    "case": "node scripts/case.mjs",
     "capture": "node scripts/capture.mjs",
     "render": "node scripts/render.mjs",
     "new-project": "node scripts/new-project.mjs",

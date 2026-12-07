@@ -121,3 +121,27 @@ export function concurrencyOf(flags) {
   }
   return String(value);
 }
+
+export function toUrl(value) {
+  if (/^https?:\/\//i.test(value)) return new URL(value);
+  if (/^(localhost|\d+\.\d+\.\d+\.\d+)(:\d+)?(\/|$)/i.test(value))
+    return new URL(`http://${value}`);
+  if (/^[\w-]+(\.[\w-]+)+(:\d+)?(\/|$)/.test(value))
+    return new URL(`https://${value}`);
+  return null;
+}
+
+export function idFromUrl(url) {
+  const host = url.hostname.replace(/^www\./, "");
+  const local = host === "localhost" || /^[\d.]+$/.test(host);
+  const labels = host.split(".");
+  // «my-site.com» → «my-site»; у локальної адреси порт — єдине, що відрізняє один сайт від іншого.
+  const base = local
+    ? [...labels, url.port].filter(Boolean).join("-")
+    : labels.slice(0, Math.max(1, labels.length - 1)).join("-");
+  const slug = base
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return /^[a-z]/.test(slug) ? slug : `site-${slug}`;
+}

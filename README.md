@@ -3,6 +3,46 @@
 Даёте ссылку на сайт (или папку с картинками) и номер шаблона — получаете готовый ролик и
 карточку-превью. Сделано на [Remotion](https://www.remotion.dev) 4.
 
+## Ролик кейса (новый стиль)
+
+Три файла для портфолио: ролик, петля для сетки работ и картинка-превью.
+
+```bash
+npm run case -- https://my-site.com          # сайт по ссылке (или id проекта, или папка input/<id>/)
+npm run case -- my-site --preview            # быстро: по одному кадру на сцену
+npm run case -- my-site --concurrency=1      # готовые файлы в out/my-site/case/
+```
+
+При первом запуске появляется черновик `src/projects/<id>/case.json`. Дальше правится только он:
+
+```json
+{
+  "color": "#f5a623",
+  "scenes": [
+    { "type": "screen", "label": "Название · стек", "title": "Что это за проект", "shot": "home" },
+    { "type": "click", "title": "Что умеет", "shot": "product", "click": "swatch", "after": "product-blue" },
+    { "type": "panel", "title": "Ещё функция", "shot": "cart", "element": "drawer" },
+    { "type": "phones", "title": "На телефоне", "shots": ["m-home", "m-product"] },
+    { "type": "end", "title": "Название", "chips": ["React"], "stats": [{ "value": "100", "label": "товаров" }] }
+  ],
+  "cover": { "desktop": "home", "mobile": "m-product" }
+}
+```
+
+| `type`   | Что показывает                         | Поля кроме `title`                              |
+| -------- | -------------------------------------- | ----------------------------------------------- |
+| `screen` | страницу крупно, с плавной прокруткой  | `shot`, `label`, `focus` (куда прокрутить)      |
+| `click`  | клик курсором и что после него         | `shot`, `click`, `after`, `scroll`              |
+| `panel`  | один элемент крупно: корзину, меню     | `shot`, `element`                               |
+| `phones` | от одного до трёх телефонов            | `shots`                                         |
+| `end`    | финал с цифрами и стеком               | `chips`, `stats`                                |
+
+`shot` — имя снимка, `click`, `element`, `focus` — имя элемента из `shots.json` проекта. Чтобы
+появился новый элемент или состояние после клика, добавьте его в `capture.json` (см. ниже) и
+запустите с `--recapture`. `
+` в `title` переносит строку, `seconds` меняет длину сцены,
+`"sound": false` выключает звук, `background` задаёт цвет нейтрального фона.
+
 ## Самый простой способ
 
 Один раз: `npm install`. На компьютере должен стоять Chrome или Edge.

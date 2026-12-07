@@ -1,0 +1,46 @@
+{
+  "color": "#f5a623",
+  "scenes": [
+    {
+      "type": "screen",
+      "label": "Ionov Store · Shopify Hydrogen",
+      "title": "Магазин\nтехніки Apple",
+      "shot": "home"
+    },
+    {
+      "type": "click",
+      "title": "Обрав колір —\nзмінилося фото",
+      "shot": "product",
+      "click": "swatch",
+      "after": "product-blue"
+    },
+    {
+      "type": "panel",
+      "title": "Кошик\nне перериває\nпокупку",
+      "shot": "cart",
+      "element": "drawer"
+    },
+    {
+      "type": "click",
+      "title": "Фільтри без\nперезавантаження",
+      "shot": "collection",
+      "click": "filter",
+      "after": "collection-filtered"
+    },
+    {
+      "type": "phones",
+      "title": "Увесь магазин — у телефоні",
+      "shots": ["m-home", "m-collection", "m-product"]
+    },
+    {
+      "type": "end",
+      "title": "Ionov Store",
+      "stats": [
+        { "value": "1058", "label": "автотестів" },
+        { "value": "100", "label": "товарів у каталозі" }
+      ],
+      "chips": ["Shopify Hydrogen", "React Router 7", "Tailwind CSS 4"]
+    }
+  ],
+  "cover": { "desktop": "home", "mobile": "m-product" }
+}

@@ -11,6 +11,8 @@ import {
 } from "remotion";
 
 import { ActionScene } from "./action";
+import type { BrutalProps } from "./brutal/types";
+import { BrutalCover, BrutalVideo } from "./brutal/video";
 import {
   CaseProvider,
   Fonts,
@@ -183,8 +185,41 @@ const EMPTY: CaseProps = {
   frames: [],
 };
 
+const EMPTY_BRUTAL: BrutalProps = {
+  id: "ionov-store",
+  data: { style: "brutal", color: "#F5A623", brand: "", sections: [] },
+  shots: {},
+  siteColor: "#121212",
+  frames: [],
+  steps: [],
+};
+
 const Root: React.FC = () => (
   <>
+    <Composition
+      id="brutal"
+      component={BrutalVideo}
+      fps={FPS}
+      width={1920}
+      height={1080}
+      durationInFrames={1}
+      defaultProps={EMPTY_BRUTAL}
+      calculateMetadata={({ props }) => ({
+        durationInFrames: Math.max(
+          1,
+          props.frames.reduce((sum, length) => sum + length, 0),
+        ),
+      })}
+    />
+    <Composition
+      id="brutal-cover"
+      component={BrutalCover}
+      fps={30}
+      width={1600}
+      height={1000}
+      durationInFrames={180}
+      defaultProps={EMPTY_BRUTAL}
+    />
     <Composition
       id="case"
       component={Video}

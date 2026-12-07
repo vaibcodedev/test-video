@@ -1,5 +1,6 @@
 // Ролик кейсу, петля й картка для портфоліо:
-//   node scripts/case.mjs <адреса сайту | id проєкту> [--preview] [--concurrency=2]
+//   node scripts/case.mjs <адреса сайту | id проєкту> [--preview] [--concurrency=2] [--file=…] [--style=…]
+// Стиль задає поле "style" у файлі: "brutal" (типовий для нових проєктів) або "typography".
 // Тексти й порядок сцен — src/projects/<id>/case.json; якщо його немає, створюється чернетка.
 // --preview: лише по одному стоп-кадру на сцену (швидка перевірка перед рендером).
 import fs from "node:fs";
@@ -34,7 +35,9 @@ const id =
   typeof flags.id === "string" ? flags.id : url ? idFromUrl(url) : target;
 const dir = path.join(PROJECTS_DIR, id);
 const shotsFile = path.join(dir, "shots.json");
-const caseFile = path.join(dir, "case.json");
+// --file=typography бере сусідній файл з іншим стилем.
+const caseName = typeof flags.file === "string" ? flags.file : "case";
+const caseFile = path.join(dir, `${caseName}.json`);
 const readJson = (file, fallback) =>
   fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : fallback;
 const readText = (file) =>
@@ -54,8 +57,86 @@ const color = (name, fallback) =>
   new RegExp(`\\b${name}"?:\\s*"(#[0-9a-fA-F]{6})"`).exec(theme)?.[1] ??
   fallback;
 
+/** Назва, підзаголовок і мітки з картки проєкту. */
+function card() {
+  const project = readText(path.join(dir, "project.ts"));
+  const block = /card:\s*\{([\s\S]*?)\n\s*\}/.exec(project)?.[1] ?? "";
+  const field = (name) => {
+    const found = new RegExp(`\\b${name}"?:\\s*("(?:[^"\\\\]|\\\\.)*")`).exec(
+      block,
+    );
+    return found ? JSON.parse(found[1]) : "";
+  };
+  const list = /\btags"?:\s*\[([\s\S]*?)\]/.exec(block)?.[1] ?? "";
+  return {
+    title: field("title") || id,
+    subtitle: field("subtitle"),
+    tags: [...list.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]),
+  };
+}
+
+const clean = (value) =>
+  (value ?? "")
+    .replace(/\u200b/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+const upper = (value) => clean(value).toUpperCase();
+
+/** Чернетка стилю «Брутал»: зачин, сторінки з прокруткою, телефони, назва. */
+function draftBrutal() {
+  const { title, subtitle, tags } = card();
+  const meta = readJson(path.join(dir, "capture.json"), {}).meta;
+  const desktop = Object.keys(shots).filter((name) => shots[name].width >= 600);
+  const mobile = Object.keys(shots).filter((name) => shots[name].width < 600);
+  const label = (name) => {
+    const page = meta?.pages?.find((item) => item.shot === name);
+    return upper(short(clean(page?.label) || name, 18));
+  };
+  const source = clean(subtitle).includes(" ") ? subtitle : title;
+  const sections = [
+    {
+      type: "intro",
+      words: upper(source).split(" ").slice(0, 3),
+      sticker: title,
+    },
+  ];
+  for (const [index, shot] of desktop.slice(0, 3).entries()) {
+    // До трьох зупинок прокрутки на сторінку.
+    const bottom = Math.max(0, shots[shot].height - 400);
+    const stops = [450, 1400, 2400].filter((y) => y === 450 || y < bottom);
+    sections.push({
+      type: "page",
+      title: index === 0 ? "ГОЛОВНА" : label(shot),
+      url: index === 0 ? "/" : `/${shot}`,
+      steps: stops.map((y, i) => ({
+        shot,
+        focus: [shots[shot].width / 2, y],
+        ...(i === 0 && index > 0 ? { slide: true } : {}),
+      })),
+    });
+  }
+  if (mobile.length)
+    sections.push({
+      type: "phones",
+      title: "НА ТЕЛЕФОНІ",
+      items: mobile.slice(0, 3).map((shot) => ({ shot })),
+    });
+  sections.push({
+    type: "logo",
+    text: title,
+    line: clean(subtitle) || tags.join(" · "),
+  });
+  return {
+    style: "brutal",
+    color: color("accent", "#f5a623"),
+    brand: id,
+    ticker: tags.map(upper),
+    sections,
+  };
+}
+
 /** Чернетка: слова з меню, плакат, дві сторінки, телефони, стіна, фінал. */
-function draft() {
+function draftTypography() {
   const project = readText(path.join(dir, "project.ts"));
   const card = /card:\s*\{([\s\S]*?)\n\s*\}/.exec(project)?.[1] ?? "";
   const field = (name) => {
@@ -125,15 +206,17 @@ function draft() {
 }
 
 if (!fs.existsSync(caseFile)) {
-  fs.writeFileSync(caseFile, JSON.stringify(draft(), null, 2) + "\n");
-  console.log(`✓ Створено чернетку src/projects/${id}/case.json`);
+  const draft =
+    flags.style === "typography" ? draftTypography() : draftBrutal();
+  fs.writeFileSync(caseFile, JSON.stringify(draft, null, 2) + "\n");
+  console.log(`✓ Створено чернетку src/projects/${id}/${caseName}.json`);
 }
 
 let data;
 try {
   data = readJson(caseFile);
 } catch (error) {
-  fail(`Помилка в src/projects/${id}/case.json: ${error.message}`);
+  fail(`Помилка в src/projects/${id}/${caseName}.json: ${error.message}`);
 }
 
 // Перевірка до рендера: зрозуміле повідомлення замість помилки з браузера.
@@ -177,56 +260,146 @@ const TYPES = {
   end: { fields: ["title"], beats: () => 4 },
 };
 
-if (!/^#[0-9a-f]{6}$/i.test(data.color ?? ""))
-  problems.push("color має бути у вигляді #rrggbb");
-if (!data.scenes?.length) problems.push("scenes порожній");
-for (const [index, scene] of (data.scenes ?? []).entries()) {
-  const where = `сцена ${index + 1} (${scene.type})`;
-  const type = TYPES[scene.type];
-  if (!type) {
-    problems.push(
-      `${where}: невідомий type. Є: ${Object.keys(TYPES).join(", ")}`,
-    );
-    continue;
-  }
-  const before = problems.length;
-  need(scene, type.fields, where);
-  if (problems.length > before) continue;
-  if (scene.type === "screen") {
-    if (scene.focus) checkSpot(scene.shot, scene.focus, where);
-    if (scene.click) checkSpot(scene.shot, scene.click, where);
-    checkShot(scene.shot, where);
-    if (scene.after) checkShot(scene.after, where);
-  }
-  if (scene.type === "phones")
-    for (const name of scene.shots) checkShot(name, where);
-  if (scene.type === "wall")
-    for (const [name] of scene.tiles ?? []) checkShot(name, where);
-  if (scene.type === "variants") {
-    if (!scene.items.some((item) => item.image))
-      problems.push(`${where}: жоден варіант не має image`);
-    for (const item of scene.items) {
-      checkImage(item.image, where);
-      if (!/^#[0-9a-f]{6}$/i.test(item.color ?? ""))
-        problems.push(`${where}: color варіанта має бути #rrggbb`);
+const brutal = data.style === "brutal";
+
+/** Перевірка стилю «Брутал». */
+function checkBrutal() {
+  const types = [
+    "intro",
+    "page",
+    "search",
+    "columns",
+    "phones",
+    "stats",
+    "logo",
+  ];
+  if (!data.sections?.length) problems.push("sections порожній");
+  if (!data.brand) problems.push("немає brand");
+  for (const [index, section] of (data.sections ?? []).entries()) {
+    const where = `розділ ${index + 1} (${section.type})`;
+    if (!types.includes(section.type)) {
+      problems.push(`${where}: невідомий type. Є: ${types.join(", ")}`);
+      continue;
+    }
+    if (section.type === "intro" && (index > 0 || !section.words?.length))
+      problems.push(`${where}: intro має бути першим і мати words`);
+    if (section.type === "search" && !section.results?.length)
+      problems.push(`${where}: немає results`);
+    if (section.type === "search" && section.shot)
+      checkShot(section.shot, where);
+    if (section.type === "page") {
+      if (!section.steps?.length) problems.push(`${where}: немає steps`);
+      for (const [i, step] of (section.steps ?? []).entries()) {
+        const at = `${where}, крок ${i + 1}`;
+        checkShot(step.shot, at);
+        if (typeof step.focus === "string")
+          checkSpot(step.shot, step.focus, at);
+        if (step.click) checkSpot(step.shot, step.click, at);
+        checkImage(step.popImage?.image, at);
+        if (step.drawer) {
+          checkSpot(step.drawer.shot, step.drawer.element, at);
+          if (step.drawer.fly) {
+            checkImage(step.drawer.fly.image, at);
+            checkSpot(step.shot, step.drawer.fly.from, at);
+          }
+        }
+      }
+    }
+    if (["columns", "phones", "stats"].includes(section.type)) {
+      if (!section.items?.length || section.items.length > 3)
+        problems.push(`${where}: items — від одного до трьох`);
+      for (const item of section.items ?? []) {
+        if (item.shot) checkShot(item.shot, where);
+        if (item.overlay) checkShot(item.overlay, where);
+      }
     }
   }
-  if (scene.type === "action") {
-    if (!scene.panel.title) problems.push(`${where}: немає panel.title`);
-    checkImage(scene.panel.item?.image, where);
+}
+
+/** Тривалість кроку сторінки в кадрах: більше подій — довше. */
+const stepFrames = (step) =>
+  step.seconds
+    ? Math.round(step.seconds * 60)
+    : 70 +
+      (step.popImage ? 20 : 0) +
+      (step.lift ? 20 : 0) +
+      (step.countdown ? 40 : 0) +
+      (step.notes ? 40 : 0) +
+      (step.drawer ? 40 : 0);
+
+const BRUTAL_FRAMES = {
+  intro: () => 114,
+  page: (s) => s.steps.reduce((sum, step) => sum + stepFrames(step), 0),
+  search: () => 180,
+  columns: () => 140,
+  phones: () => 180,
+  stats: () => 140,
+  logo: () => 140,
+};
+
+if (!/^#[0-9a-f]{6}$/i.test(data.color ?? ""))
+  problems.push("color має бути у вигляді #rrggbb");
+if (brutal) checkBrutal();
+else {
+  if (!data.scenes?.length) problems.push("scenes порожній");
+  for (const [index, scene] of (data.scenes ?? []).entries()) {
+    const where = `сцена ${index + 1} (${scene.type})`;
+    const type = TYPES[scene.type];
+    if (!type) {
+      problems.push(
+        `${where}: невідомий type. Є: ${Object.keys(TYPES).join(", ")}`,
+      );
+      continue;
+    }
+    const before = problems.length;
+    need(scene, type.fields, where);
+    if (problems.length > before) continue;
+    if (scene.type === "screen") {
+      if (scene.focus) checkSpot(scene.shot, scene.focus, where);
+      if (scene.click) checkSpot(scene.shot, scene.click, where);
+      checkShot(scene.shot, where);
+      if (scene.after) checkShot(scene.after, where);
+    }
+    if (scene.type === "phones")
+      for (const name of scene.shots) checkShot(name, where);
+    if (scene.type === "wall")
+      for (const [name] of scene.tiles ?? []) checkShot(name, where);
+    if (scene.type === "variants") {
+      if (!scene.items.some((item) => item.image))
+        problems.push(`${where}: жоден варіант не має image`);
+      for (const item of scene.items) {
+        checkImage(item.image, where);
+        if (!/^#[0-9a-f]{6}$/i.test(item.color ?? ""))
+          problems.push(`${where}: color варіанта має бути #rrggbb`);
+      }
+    }
+    if (scene.type === "action") {
+      if (!scene.panel.title) problems.push(`${where}: немає panel.title`);
+      checkImage(scene.panel.item?.image, where);
+    }
   }
 }
 if (problems.length)
   fail(
-    `Виправте src/projects/${id}/case.json:\n  - ${problems.join("\n  - ")}`,
+    `Виправте src/projects/${id}/${caseName}.json:\n  - ${problems.join("\n  - ")}`,
   );
 
 // 60 кадрів за секунду, удар — 30 кадрів.
-const frames = data.scenes.map((scene) =>
-  scene.seconds
-    ? Math.round(scene.seconds * 60)
-    : TYPES[scene.type].beats(scene) * 30,
-);
+const frames = brutal
+  ? data.sections.map((section) =>
+      section.seconds && section.type !== "page"
+        ? Math.round(section.seconds * 60)
+        : BRUTAL_FRAMES[section.type](section),
+    )
+  : data.scenes.map((scene) =>
+      scene.seconds
+        ? Math.round(scene.seconds * 60)
+        : TYPES[scene.type].beats(scene) * 30,
+    );
+const steps = brutal
+  ? data.sections.map((section) => (section.steps ?? []).map(stepFrames))
+  : [];
+const composition = brutal ? "brutal" : "case";
 
 const outDir = `out/${id}/case`;
 fs.mkdirSync(path.join(ROOT, outDir), { recursive: true });
@@ -239,6 +412,7 @@ fs.writeFileSync(
     shots,
     siteColor: color("page", "#121212"),
     frames,
+    steps,
   }),
 );
 
@@ -262,20 +436,20 @@ if (flags.preview) {
   // Кадр ближче до кінця сцени: на ньому все вже з'явилося.
   let start = 0;
   for (const [index, length] of frames.entries()) {
-    remotion("still", "case", `${outDir}/preview-${index + 1}.jpg`, [
+    remotion("still", composition, `${outDir}/preview-${index + 1}.jpg`, [
       `--frame=${start + Math.floor(length * 0.7)}`,
       "--scale=0.5",
     ]);
     start += length;
   }
-  remotion("still", "case-cover", `${outDir}/cover.jpg`);
+  remotion("still", `${composition}-cover`, `${outDir}/cover.jpg`);
   console.log(`\nСтоп-кадри в ${outDir}/ (preview-N.jpg, cover.jpg)`);
 } else {
   const render = [`--concurrency=${concurrency}`, "--muted"];
-  remotion("render", "case", `${outDir}/video.mp4`, render);
-  remotion("still", "case-cover", `${outDir}/cover.jpg`);
+  remotion("render", composition, `${outDir}/video.mp4`, render);
+  remotion("still", `${composition}-cover`, `${outDir}/cover.jpg`);
   // Петля для сітки робіт показується дрібно: половинний розмір легший і рендериться швидше.
-  remotion("render", "case-cover", `${outDir}/loop.mp4`, [
+  remotion("render", `${composition}-cover`, `${outDir}/loop.mp4`, [
     ...render,
     "--scale=0.5",
     "--crf=24",
@@ -285,5 +459,5 @@ if (flags.preview) {
   video.mp4  ролик кейсу (без звуку)
   loop.mp4   петля без тексту для сітки робіт
   cover.jpg  картинка-прев'ю
-Змінити тексти й порядок: src/projects/${id}/case.json`);
+Змінити тексти й порядок: src/projects/${id}/${caseName}.json`);
 }

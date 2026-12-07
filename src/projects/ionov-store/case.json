@@ -1,76 +1,481 @@
 {
+  "style": "brutal",
   "color": "#f5a623",
-  "scenes": [
-    { "type": "words", "words": ["iPHONE", "MAC", "iPAD", "WATCH"] },
+  "brand": "ionov_store",
+  "ticker": [
+    "SHOPIFY HYDROGEN",
+    "REACT 19",
+    "REACT ROUTER 7",
+    "TYPESCRIPT",
+    "TAILWIND CSS 4",
+    "SHADCN/UI",
+    "VITEST",
+    "PLAYWRIGHT"
+  ],
+  "sections": [
     {
-      "type": "poster",
-      "lines": ["МАГАЗИН", "ТЕХНІКИ", "APPLE"],
-      "seal": { "text": "IONOV STORE · SHOPIFY HYDROGEN", "center": "2026" }
+      "type": "intro",
+      "words": [
+        "МАГАЗИН",
+        "ТЕХНІКИ",
+        "APPLE"
+      ],
+      "sticker": "ionov_store"
     },
     {
-      "type": "variants",
-      "title": "ОБЕРИ\nСВІЙ\nКОЛІР.",
+      "type": "page",
+      "title": "ГОЛОВНА",
+      "url": "/",
+      "steps": [
+        {
+          "shot": "home",
+          "seconds": 1.5,
+          "focus": [
+            720,
+            450
+          ],
+          "popImage": {
+            "image": "ionov-store/cutouts/orange.png",
+            "from": [
+              718,
+              660
+            ]
+          },
+          "stickers": [
+            {
+              "sprite": "star",
+              "at": "bl"
+            }
+          ]
+        },
+        {
+          "shot": "home",
+          "seconds": 1.5,
+          "focus": [
+            720,
+            1370
+          ],
+          "lift": [
+            [
+              24,
+              1219,
+              687,
+              222
+            ],
+            [
+              729,
+              1219,
+              334,
+              222
+            ],
+            [
+              1081,
+              1219,
+              334,
+              222
+            ]
+          ]
+        },
+        {
+          "shot": "home",
+          "seconds": 1.8333,
+          "focus": [
+            720,
+            2180
+          ],
+          "countdown": [
+            [
+              "03",
+              "дні"
+            ],
+            [
+              "09",
+              "годин"
+            ],
+            [
+              "39",
+              "хвилин"
+            ],
+            [
+              "34",
+              "секунди"
+            ]
+          ],
+          "stickers": [
+            {
+              "sprite": "bolt",
+              "text": "АКЦІЯ",
+              "accent": true,
+              "at": "tr"
+            }
+          ]
+        },
+        {
+          "shot": "home",
+          "seconds": 1.5,
+          "focus": [
+            720,
+            3110
+          ],
+          "stickers": [
+            {
+              "sprite": "heart",
+              "text": "ХІТИ",
+              "at": "br"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "search",
+      "title": "ПОШУК",
+      "query": "iphone 17",
+      "shot": "search",
+      "select": 1,
+      "stickers": [
+        {
+          "text": "ПІДКАЗКИ",
+          "at": "tr"
+        }
+      ],
+      "results": [
+        {
+          "name": "iPhone 17",
+          "price": "44 999 ₴",
+          "thumb": [
+            413,
+            164,
+            48
+          ]
+        },
+        {
+          "name": "iPhone 17 Pro",
+          "price": "64 999 ₴",
+          "thumb": [
+            413,
+            224,
+            48
+          ]
+        },
+        {
+          "name": "iPhone 17 Pro Max",
+          "price": "72 999 ₴",
+          "thumb": [
+            413,
+            284,
+            48
+          ]
+        },
+        {
+          "name": "Чохол MagSafe",
+          "price": "2 499 ₴",
+          "thumb": [
+            413,
+            344,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "title": "КАТАЛОГ",
+      "url": "/collections/iphone",
+      "steps": [
+        {
+          "shot": "collection",
+          "seconds": 0.4,
+          "focus": [
+            720,
+            640
+          ]
+        },
+        {
+          "shot": "collection",
+          "seconds": 0.9333,
+          "focus": [
+            460,
+            870
+          ],
+          "zoom": 1.7,
+          "click": "filter"
+        },
+        {
+          "shot": "collection-filtered",
+          "seconds": 0.4,
+          "focus": [
+            460,
+            870
+          ],
+          "zoom": 1.7
+        },
+        {
+          "shot": "collection-filtered",
+          "seconds": 0.6,
+          "focus": [
+            720,
+            700
+          ],
+          "stickers": [
+            {
+              "sprite": "check",
+              "text": "11 з 21",
+              "accent": true,
+              "at": "tr"
+            }
+          ]
+        },
+        {
+          "shot": "collection-compare",
+          "seconds": 0.7,
+          "focus": [
+            760,
+            700
+          ],
+          "zoom": 1.35,
+          "click": "compareA"
+        },
+        {
+          "shot": "compare",
+          "seconds": 0.9667,
+          "focus": [
+            720,
+            560
+          ],
+          "slide": true,
+          "url": "/compare",
+          "stickers": [
+            {
+              "text": "ПОРІВНЯННЯ",
+              "at": "br"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "title": "ТОВАР",
+      "url": "/products/iphone-17-pro",
+      "steps": [
+        {
+          "shot": "product",
+          "seconds": 0.3667,
+          "focus": [
+            720,
+            520
+          ],
+          "slide": true
+        },
+        {
+          "shot": "product",
+          "seconds": 0.9,
+          "focus": [
+            940,
+            540
+          ],
+          "zoom": 1.5,
+          "click": "swatch"
+        },
+        {
+          "shot": "product-blue",
+          "seconds": 0.4,
+          "focus": [
+            940,
+            540
+          ],
+          "zoom": 1.5,
+          "stickers": [
+            {
+              "sprite": "heart",
+              "text": "ТЕМНО-СИНІЙ",
+              "at": "bl"
+            }
+          ]
+        },
+        {
+          "shot": "product-blue",
+          "seconds": 0.5667,
+          "focus": [
+            720,
+            520
+          ]
+        },
+        {
+          "shot": "product-blue",
+          "seconds": 0.8667,
+          "focus": [
+            720,
+            1560
+          ],
+          "notes": [
+            "Чип A19 Pro",
+            "3 камери по 48 Мп",
+            "OLED 120 Гц"
+          ]
+        },
+        {
+          "shot": "product-blue",
+          "seconds": 0.7,
+          "focus": [
+            720,
+            453
+          ],
+          "click": "buy"
+        },
+        {
+          "shot": "product-blue",
+          "seconds": 1.7,
+          "focus": [
+            720,
+            453
+          ],
+          "drawer": {
+            "shot": "cart",
+            "element": "drawer",
+            "fly": {
+              "image": "ionov-store/cutouts/blue.png",
+              "from": "buy",
+              "to": [
+                1064,
+                185
+              ],
+              "hide": [
+                996,
+                122,
+                440,
+                186
+              ]
+            }
+          },
+          "stickers": [
+            {
+              "sprite": "cart",
+              "text": "+1",
+              "accent": true,
+              "at": "tl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "columns",
+      "title": "КОНТЕНТ",
+      "stickers": [
+        {
+          "sprite": "star",
+          "at": "tr"
+        }
+      ],
       "items": [
         {
-          "name": "Космічний помаранчевий",
-          "color": "#F77E2D",
-          "background": "#EBD9CB",
-          "image": "ionov-store/cutouts/orange.png"
+          "shot": "showroom",
+          "url": "/#шоурум",
+          "x": 352,
+          "y": 470
         },
         {
-          "name": "Темно-синій",
-          "color": "#31384A",
-          "background": "#C9CFDD",
-          "image": "ionov-store/cutouts/blue.png"
+          "shot": "blog",
+          "url": "/blogs/blog",
+          "x": 352
         },
-        { "color": "#E3E4E6" }
+        {
+          "shot": "delivery",
+          "url": "/pages/delivery",
+          "x": 352
+        }
       ]
     },
     {
-      "type": "action",
-      "title": "КОШИК",
-      "subtitle": "В ОДИН КЛІК",
-      "button": "Купити",
-      "panel": {
-        "title": "Кошик",
-        "badge": "1",
-        "item": {
-          "name": "iPhone 17 Pro",
-          "details": "256 ГБ · Темно-синій",
-          "price": "64 999 ₴",
-          "image": "ionov-store/cutouts/blue.png"
+      "type": "phones",
+      "title": "НА ТЕЛЕФОНІ",
+      "stickers": [
+        {
+          "text": "390 PX",
+          "accent": true,
+          "at": "tl",
+          "delay": 60
         },
-        "total": { "label": "Сума", "value": 64999, "suffix": "₴" },
-        "primary": "Оформити замовлення →",
-        "secondary": "shop Pay"
-      }
-    },
-    {
-      "type": "wall",
-      "title": "УВЕСЬ\nМАГАЗИН.",
-      "tiles": [
-        ["home", 0],
-        ["compare", 200],
-        ["blog", 0],
-        ["product", 1150],
-        ["collection", 300],
-        ["home", 1140],
-        ["showroom", 100],
-        ["search", 0],
-        ["product", 150],
-        ["home", 1800],
-        ["delivery", 0],
-        ["collection-filtered", 560],
-        ["home", 2770],
-        ["product-blue", 150],
-        ["cart", 0],
-        ["home", 3500]
+        {
+          "sprite": "heart",
+          "x": 1690,
+          "y": 640,
+          "delay": 90
+        }
+      ],
+      "items": [
+        {
+          "shot": "m-home",
+          "overlay": "m-menu",
+          "from": "left"
+        },
+        {
+          "shot": "m-collection",
+          "overlay": "m-filters",
+          "from": "bottom"
+        },
+        {
+          "shot": "m-product",
+          "overlay": "m-cart",
+          "from": "right"
+        }
       ]
     },
     {
-      "type": "end",
-      "title": "IONOV STORE",
-      "line": "SHOPIFY HYDROGEN · REACT ROUTER 7 · TAILWIND CSS 4"
+      "type": "stats",
+      "title": "У ЦИФРАХ",
+      "items": [
+        {
+          "value": 1058,
+          "label": "автотестів",
+          "sprite": "check"
+        },
+        {
+          "value": 100,
+          "label": "товарів у каталозі",
+          "sprite": "cart"
+        },
+        {
+          "value": "320–1920",
+          "label": "px без переповнень",
+          "sprite": "bolt"
+        }
+      ],
+      "stickers": [
+        {
+          "sprite": "check",
+          "text": "TypeScript · Vitest · Playwright",
+          "x": 780,
+          "y": 800,
+          "delay": 70
+        }
+      ]
+    },
+    {
+      "type": "logo",
+      "text": "ionov_store",
+      "line": "Магазин техніки Apple · Shopify Hydrogen",
+      "stickers": [
+        {
+          "sprite": "star",
+          "x": 170,
+          "y": 190,
+          "delay": 70
+        },
+        {
+          "sprite": "cart",
+          "accent": true,
+          "x": 1590,
+          "y": 760,
+          "delay": 84
+        }
+      ]
     }
-  ]
+  ],
+  "cover": {
+    "desktop": "home",
+    "mobile": "m-product"
+  }
 }

@@ -1,0 +1,144 @@
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+
+import { Backdrop } from "../../../engine/components/Backdrop";
+import { TabTitle } from "../../../engine/components/BrowserFrame";
+import {
+  BrowserStage,
+  stageContentHeight,
+} from "../../../engine/components/BrowserStage";
+import { Callout } from "../../../engine/components/Callout";
+import { Cursor } from "../../../engine/components/Cursor";
+import { SceneCaption } from "../../../engine/components/SceneCaption";
+import { Sfx } from "../../../engine/components/Sfx";
+import { hotspotPoint, ShotView } from "../../../engine/components/ShotView";
+import { EASE_IN_OUT, ramp } from "../../../engine/motion";
+import { COPY } from "../copy";
+import { SHOTS, STAGE } from "../shots";
+
+const HEIGHT = stageContentHeight(STAGE);
+const SCALE = STAGE.width / SHOTS.product.width;
+const CLICK_SWATCH = 54;
+const CLICK_BUY = 106;
+const DRAWER_FROM = CLICK_BUY + 4;
+
+const SWATCH = hotspotPoint(SHOTS.product, "swatch", STAGE.width);
+const BUY = hotspotPoint(SHOTS["product-blue"], "buy", STAGE.width);
+const GALLERY = hotspotPoint(SHOTS.product, "gallery", STAGE.width);
+const drawerRect = SHOTS.cart.hotspots.drawer ?? { x: 0, y: 0, w: 0, h: 0 };
+const DRAWER_WIDTH = drawerRect.w * SCALE;
+
+/** Шторка кошика: вирізана зі знімка відкритого кошика й в'їжджає справа поверх сторінки. */
+const CartDrawer: React.FC = () => {
+  const frame = useCurrentFrame();
+
+  return (
+    <>
+      <AbsoluteFill
+        style={{
+          backgroundColor: "#000",
+          opacity: ramp(frame, DRAWER_FROM, DRAWER_FROM + 12, 0, 0.62),
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          right: 0,
+          top: 0,
+          width: DRAWER_WIDTH,
+          height: HEIGHT,
+          overflow: "hidden",
+          boxShadow: "-40px 0 80px rgba(0, 0, 0, 0.6)",
+          translate: `${ramp(frame, DRAWER_FROM, DRAWER_FROM + 22, 105, 0)}% 0px`,
+        }}
+      >
+        <ShotView
+          shot={SHOTS.cart}
+          width={STAGE.width}
+          height={HEIGHT}
+          pinTop={null}
+          style={{ left: -drawerRect.x * SCALE }}
+        />
+      </div>
+    </>
+  );
+};
+
+const Pages: React.FC = () => {
+  const frame = useCurrentFrame();
+
+  return (
+    <>
+      <ShotView shot={SHOTS.product} width={STAGE.width} height={HEIGHT} />
+      <ShotView
+        shot={SHOTS["product-blue"]}
+        width={STAGE.width}
+        height={HEIGHT}
+        style={{ opacity: ramp(frame, CLICK_SWATCH + 3, CLICK_SWATCH + 10) }}
+      />
+      <CartDrawer />
+      <Cursor
+        points={[
+          { frame: 24, x: 620, y: 600 },
+          { frame: CLICK_SWATCH - 2, ...SWATCH },
+          { frame: 76, ...SWATCH },
+          { frame: CLICK_BUY - 4, ...BUY },
+          { frame: DRAWER_FROM + 8, ...BUY },
+          { frame: DRAWER_FROM + 30, x: BUY.x - 200, y: BUY.y + 90 },
+        ]}
+        clicks={[CLICK_SWATCH, CLICK_BUY]}
+      />
+    </>
+  );
+};
+
+const Stage: React.FC = () => {
+  const frame = useCurrentFrame();
+
+  return (
+    <BrowserStage
+      stage={STAGE}
+      title={<TabTitle>{COPY.product.tab}</TabTitle>}
+      camera={{
+        // Продовження «провалу» з каталогу, а наприкінці — легке наближення до кошика.
+        scale:
+          ramp(frame, 0, 24, 1.14, 1) +
+          ramp(frame, DRAWER_FROM + 26, 205, 0, 0.08, EASE_IN_OUT),
+        origin: { x: STAGE.width, y: STAGE.height / 2 },
+      }}
+      overlay={
+        <>
+          <Callout
+            x={GALLERY.x + 120}
+            y={GALLERY.y - 150}
+            text={COPY.product.calloutVariant}
+            from={CLICK_SWATCH + 12}
+            until={CLICK_BUY - 6}
+            side="top"
+            distance={50}
+          />
+          <Callout
+            x={STAGE.width - DRAWER_WIDTH}
+            y={300}
+            text={COPY.product.calloutCart}
+            from={DRAWER_FROM + 26}
+            side="left"
+            distance={70}
+          />
+        </>
+      }
+    >
+      <Pages />
+    </BrowserStage>
+  );
+};
+
+export const ProductScene: React.FC = () => (
+  <AbsoluteFill>
+    <Backdrop />
+    <SceneCaption {...COPY.product} from={8} />
+    <Stage />
+    <Sfx name="mouse-click" at={CLICK_SWATCH} />
+    <Sfx name="mouse-click" at={CLICK_BUY} />
+    <Sfx name="whoosh" at={DRAWER_FROM} volume={0.4} />
+  </AbsoluteFill>
+);

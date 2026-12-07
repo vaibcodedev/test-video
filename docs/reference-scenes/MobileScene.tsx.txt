@@ -1,0 +1,78 @@
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+
+import { Backdrop } from "../../../engine/components/Backdrop";
+import { Camera } from "../../../engine/components/Camera";
+import { PhoneFrame, phoneSize } from "../../../engine/components/PhoneFrame";
+import { SceneCaption } from "../../../engine/components/SceneCaption";
+import { Sfx } from "../../../engine/components/Sfx";
+import { EASE_IN_OUT, ramp } from "../../../engine/motion";
+import type { Shot } from "../../../engine/types";
+import { COPY } from "../copy";
+import { SHOTS, STAGE } from "../shots";
+import { THEME } from "../theme";
+
+const SCREEN_WIDTH = 300;
+// Екран телефона 390×844.
+const SCREEN_HEIGHT = Math.round((SCREEN_WIDTH * 844) / 390);
+const PHONE = phoneSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+const GAP = 44;
+const SCENE_FRAMES = 150;
+
+type PhoneProps = {
+  readonly shot: Shot;
+  /** Місце в ряду: 0 — лівий, 1 — середній, 2 — правий. */
+  readonly order: number;
+  /** Кадр сцени, з якого телефон піднімається. */
+  readonly from: number;
+  /** На скільки прокручується сторінка до кінця сцени, px відео. */
+  readonly scrollTo: number;
+};
+
+const Phone: React.FC<PhoneProps> = ({ shot, order, from, scrollTo }) => {
+  const frame = useCurrentFrame();
+  const { height } = useVideoConfig();
+  const rowWidth = PHONE.width * 3 + GAP * 2;
+  const side = order - 1;
+
+  return (
+    <Camera
+      left={
+        STAGE.left + (STAGE.width - rowWidth) / 2 + order * (PHONE.width + GAP)
+      }
+      top={(height - PHONE.height) / 2 - (order === 1 ? 40 : 0)}
+      width={PHONE.width}
+      height={PHONE.height}
+      opacity={ramp(frame, from, from + 12)}
+      y={ramp(frame, from, from + 28, 260, 0)}
+      // Бічні телефони лишаються трохи розвернутими до середнього: ряд виглядає об'ємним.
+      rotateY={ramp(frame, from, from + 34, -side * 34, -side * 9)}
+      rotateX={ramp(frame, from, from + 34, 14, 0)}
+    >
+      <PhoneFrame
+        shot={shot}
+        screenWidth={SCREEN_WIDTH}
+        screenHeight={SCREEN_HEIGHT}
+        scroll={ramp(
+          frame,
+          from + 30,
+          SCENE_FRAMES - 6,
+          0,
+          scrollTo,
+          EASE_IN_OUT,
+        )}
+        glow={`${THEME.colors.accent}66`}
+      />
+    </Camera>
+  );
+};
+
+export const MobileScene: React.FC = () => (
+  <AbsoluteFill>
+    <Backdrop />
+    <SceneCaption {...COPY.mobile} from={4} />
+    <Phone shot={SHOTS["m-home"]} order={0} from={10} scrollTo={600} />
+    <Phone shot={SHOTS["m-collection"]} order={1} from={20} scrollTo={470} />
+    <Phone shot={SHOTS["m-product"]} order={2} from={30} scrollTo={540} />
+    <Sfx name="whoosh" at={10} volume={0.35} />
+  </AbsoluteFill>
+);

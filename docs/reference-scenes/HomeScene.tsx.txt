@@ -1,0 +1,98 @@
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+
+import { Backdrop } from "../../../engine/components/Backdrop";
+import { TabTitle } from "../../../engine/components/BrowserFrame";
+import {
+  BrowserStage,
+  stageContentHeight,
+  stagePoint,
+} from "../../../engine/components/BrowserStage";
+import { Callout } from "../../../engine/components/Callout";
+import { SceneCaption } from "../../../engine/components/SceneCaption";
+import { Sfx } from "../../../engine/components/Sfx";
+import { hotspotPoint, ShotView } from "../../../engine/components/ShotView";
+import { EASE_IN_OUT, ramp, track } from "../../../engine/motion";
+import { COPY } from "../copy";
+import { SHOTS, STAGE } from "../shots";
+
+const SHOT = SHOTS.home;
+const SCALE = STAGE.width / SHOT.width;
+// Зупинки прокрутки: сітка категорій і блок знижок із таймером.
+const SCROLL_BENTO = ((SHOT.hotspots.bento?.y ?? 0) - 110) * SCALE;
+const SCROLL_DEALS = ((SHOT.hotspots.countdown?.y ?? 0) - 330) * SCALE;
+const ZOOM_FROM = 150;
+const COUNTDOWN = hotspotPoint(SHOT, "countdown", STAGE.width, SCROLL_DEALS);
+const BENTO = hotspotPoint(SHOT, "bento", STAGE.width, SCROLL_BENTO);
+
+const Page: React.FC = () => {
+  const frame = useCurrentFrame();
+
+  return (
+    <ShotView
+      shot={SHOT}
+      width={STAGE.width}
+      height={stageContentHeight(STAGE)}
+      scroll={track(frame, [
+        [34, 0],
+        [80, SCROLL_BENTO],
+        [108, SCROLL_BENTO],
+        [150, SCROLL_DEALS],
+      ])}
+    />
+  );
+};
+
+const Stage: React.FC = () => {
+  const frame = useCurrentFrame();
+  // Вікно влітає під кутом, вирівнюється, а наприкінці камера наближає таймер акції.
+  const settle = ramp(frame, 34, 110, 0, 1, EASE_IN_OUT);
+
+  return (
+    <BrowserStage
+      stage={STAGE}
+      title={<TabTitle>{COPY.home.tab}</TabTitle>}
+      camera={{
+        opacity: ramp(frame, 0, 12),
+        x: ramp(frame, 0, 34, 520, 0),
+        rotateY: ramp(frame, 0, 34, -38, -9) * (1 - settle),
+        rotateX: ramp(frame, 0, 34, 10, 3) * (1 - settle),
+        scale:
+          ramp(frame, 0, 34, 0.8, 0.97) +
+          0.03 * settle +
+          ramp(frame, ZOOM_FROM, ZOOM_FROM + 30, 0, 0.5, EASE_IN_OUT),
+        origin: frame >= ZOOM_FROM ? stagePoint(COUNTDOWN) : undefined,
+      }}
+      overlay={
+        <>
+          <Callout
+            x={640}
+            y={BENTO.y - 205}
+            text={COPY.home.calloutCatalog}
+            from={86}
+            until={106}
+            side="right"
+          />
+          <Callout
+            x={COUNTDOWN.x - 138}
+            y={COUNTDOWN.y}
+            text={COPY.home.calloutTimer}
+            from={ZOOM_FROM + 12}
+            side="left"
+            distance={60}
+          />
+        </>
+      }
+    >
+      <Page />
+    </BrowserStage>
+  );
+};
+
+export const HomeScene: React.FC = () => (
+  <AbsoluteFill>
+    <Backdrop />
+    <SceneCaption {...COPY.home} from={10} until={ZOOM_FROM - 16} />
+    <Stage />
+    <Sfx name="whoosh" at={2} volume={0.4} />
+  </AbsoluteFill>
+);

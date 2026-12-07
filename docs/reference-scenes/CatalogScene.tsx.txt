@@ -1,0 +1,119 @@
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+
+import { Backdrop } from "../../../engine/components/Backdrop";
+import { TabTitle } from "../../../engine/components/BrowserFrame";
+import {
+  BrowserStage,
+  stageContentHeight,
+  stagePoint,
+} from "../../../engine/components/BrowserStage";
+import { Callout } from "../../../engine/components/Callout";
+import { Cursor } from "../../../engine/components/Cursor";
+import { SceneCaption } from "../../../engine/components/SceneCaption";
+import { Sfx } from "../../../engine/components/Sfx";
+import { hotspotPoint, ShotView } from "../../../engine/components/ShotView";
+import { EASE_IN_OUT, ramp } from "../../../engine/motion";
+import { COPY } from "../copy";
+import { SHOTS, STAGE } from "../shots";
+
+const HEIGHT = stageContentHeight(STAGE);
+const SCALE = STAGE.width / SHOTS.collection.width;
+const SCROLL = 330;
+const CLICK_FILTER = 68;
+const CLICK_CARD = 118;
+
+const filterRect = SHOTS.collection.hotspots.filter ?? {
+  x: 0,
+  y: 0,
+  w: 0,
+  h: 0,
+};
+// Клік по самому прапорцю: він стоїть на початку рядка фільтра.
+const FILTER = {
+  x: (filterRect.x + 12) * SCALE,
+  y: (filterRect.y + filterRect.h / 2) * SCALE - SCROLL,
+};
+const CARD = hotspotPoint(
+  SHOTS["collection-filtered"],
+  "card",
+  STAGE.width,
+  SCROLL,
+);
+
+const Pages: React.FC = () => {
+  const frame = useCurrentFrame();
+  const scroll = ramp(frame, 8, 40, 0, SCROLL, EASE_IN_OUT);
+
+  return (
+    <>
+      <ShotView
+        shot={SHOTS.collection}
+        width={STAGE.width}
+        height={HEIGHT}
+        scroll={scroll}
+      />
+      <ShotView
+        shot={SHOTS["collection-filtered"]}
+        width={STAGE.width}
+        height={HEIGHT}
+        scroll={scroll}
+        style={{ opacity: ramp(frame, CLICK_FILTER + 3, CLICK_FILTER + 9) }}
+      />
+      <Cursor
+        points={[
+          { frame: 36, x: 780, y: 660 },
+          { frame: CLICK_FILTER - 2, ...FILTER },
+          { frame: 86, ...FILTER },
+          { frame: CLICK_CARD - 4, ...CARD },
+        ]}
+        clicks={[CLICK_FILTER, CLICK_CARD]}
+      />
+    </>
+  );
+};
+
+const Stage: React.FC = () => {
+  const frame = useCurrentFrame();
+
+  return (
+    <BrowserStage
+      stage={STAGE}
+      title={<TabTitle>{COPY.catalog.tab}</TabTitle>}
+      camera={{
+        // Після кліку по картці камера «провалюється» в неї: наступна сцена — сторінка товару.
+        scale: ramp(
+          frame,
+          CLICK_CARD + 4,
+          CLICK_CARD + 42,
+          1,
+          1.45,
+          EASE_IN_OUT,
+        ),
+        origin: stagePoint(CARD),
+      }}
+      overlay={
+        <Callout
+          x={566}
+          y={192}
+          text={COPY.catalog.calloutFiltered}
+          from={CLICK_FILTER + 12}
+          until={CLICK_CARD - 2}
+          side="right"
+          distance={60}
+        />
+      }
+    >
+      <Pages />
+    </BrowserStage>
+  );
+};
+
+export const CatalogScene: React.FC = () => (
+  <AbsoluteFill>
+    <Backdrop />
+    <SceneCaption {...COPY.catalog} from={4} until={CLICK_CARD} />
+    <Stage />
+    <Sfx name="mouse-click" at={CLICK_FILTER} />
+    <Sfx name="mouse-click" at={CLICK_CARD} />
+  </AbsoluteFill>
+);

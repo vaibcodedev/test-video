@@ -1,0 +1,82 @@
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+
+import { Backdrop } from "../../../engine/components/Backdrop";
+import { Chip } from "../../../engine/components/Chip";
+import { Stat } from "../../../engine/components/Stat";
+import { ramp } from "../../../engine/motion";
+import { COPY } from "../copy";
+import { THEME } from "../theme";
+
+const Heading: React.FC = () => {
+  const frame = useCurrentFrame();
+  const progress = ramp(frame, 0, 16);
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: 28,
+        opacity: progress,
+        translate: `0px ${(1 - progress) * 30}px`,
+      }}
+    >
+      <span
+        style={{
+          fontFamily: THEME.fonts.head,
+          fontWeight: 600,
+          fontSize: 30,
+          color: THEME.colors.accent,
+        }}
+      >
+        {COPY.numbers.index}
+      </span>
+      <span
+        style={{
+          width: 72,
+          height: 3,
+          borderRadius: 2,
+          background: THEME.colors.accent,
+        }}
+      />
+      <span
+        style={{
+          fontFamily: THEME.fonts.head,
+          fontWeight: 600,
+          fontSize: 78,
+          lineHeight: 1.02,
+          letterSpacing: "-0.035em",
+          color: THEME.colors.ink,
+        }}
+      >
+        {COPY.numbers.title}
+      </span>
+    </div>
+  );
+};
+
+export const NumbersScene: React.FC = () => (
+  <AbsoluteFill>
+    <Backdrop />
+    <AbsoluteFill
+      style={{ justifyContent: "center", padding: "0 110px", gap: 52 }}
+    >
+      <Heading />
+      <div style={{ display: "flex", gap: 28 }}>
+        {COPY.numbers.stats.map((stat, index) => (
+          <Stat key={stat.label} {...stat} from={10 + index * 10} />
+        ))}
+      </div>
+      {/* Ширина обмежена, щоб плашки стали двома рівними рядами по чотири. */}
+      <div
+        style={{ display: "flex", flexWrap: "wrap", gap: 16, maxWidth: 1200 }}
+      >
+        {COPY.numbers.chips.map((chip, index) => (
+          <Chip key={chip} from={50 + index * 4} fontSize={32}>
+            {chip}
+          </Chip>
+        ))}
+      </div>
+    </AbsoluteFill>
+  </AbsoluteFill>
+);

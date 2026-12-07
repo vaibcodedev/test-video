@@ -1,0 +1,60 @@
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+
+import { ScreenWall } from "../../../engine/components/ScreenWall";
+import { ramp } from "../../../engine/motion";
+import { COPY } from "../copy";
+import { Logo } from "../Logo";
+import { THEME } from "../theme";
+import { WALL } from "./Intro";
+
+const SCENE_FRAMES = 85;
+const FADE_OUT_FROM = 66;
+
+const Content: React.FC = () => {
+  const frame = useCurrentFrame();
+
+  return (
+    <AbsoluteFill
+      style={{
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 40,
+        scale: ramp(frame, 0, SCENE_FRAMES, 0.96, 1),
+      }}
+    >
+      <Logo fontSize={150} />
+      <div
+        style={{
+          fontFamily: THEME.fonts.text,
+          fontWeight: 500,
+          fontSize: 46,
+          color: THEME.colors.ink,
+          opacity: ramp(frame, 12, 30),
+          translate: `0px ${ramp(frame, 12, 30, 24, 0)}px`,
+        }}
+      >
+        {COPY.outro.text}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const FadeToBlack: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: "#000",
+        opacity: ramp(frame, FADE_OUT_FROM, SCENE_FRAMES),
+      }}
+    />
+  );
+};
+
+export const Outro: React.FC = () => (
+  <AbsoluteFill>
+    <ScreenWall cards={WALL} opacity={0.4} speed={1.6} />
+    <Content />
+    <FadeToBlack />
+  </AbsoluteFill>
+);

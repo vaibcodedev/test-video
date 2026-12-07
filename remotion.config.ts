@@ -11,3 +11,5 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+// Ефекти (спалах світла на склейці) малюються через WebGL.
+Config.setChromiumOpenGlRenderer("angle");

@@ -1,0 +1,287 @@
+{
+  "baseUrl": "http://localhost:5174",
+  "colorScheme": "dark",
+  "locale": "uk-UA",
+  "hideScrollbar": true,
+  "devices": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "mobile": true
+    }
+  },
+  "hotspots": {
+    "desktop": {
+      "header": "header"
+    },
+    "mobile": {
+      "header": "header",
+      "bottomBar": "[data-slot=\"bottom-bar\"]"
+    }
+  },
+  "shots": [
+    {
+      "name": "home",
+      "device": "desktop",
+      "url": "/",
+      "height": 4200,
+      "hotspots": {
+        "hero": "[data-slot=\"hero-area\"]",
+        "bento": "[data-slot=\"category-bento\"]",
+        "countdown": "[data-slot=\"countdown\"]",
+        "popular": "section:has(h2:has-text(\"Популярні товари\"))",
+        "search": "header input"
+      }
+    },
+    {
+      "name": "collection",
+      "device": "desktop",
+      "url": "/collections/iphone",
+      "height": 1800,
+      "hotspots": {
+        "filter": "aside label:has-text(\"256 ГБ\")",
+        "count": "[data-slot=\"collection-count\"]"
+      }
+    },
+    {
+      "name": "collection-filtered",
+      "device": "desktop",
+      "height": 1800,
+      "actions": [
+        {
+          "click": "aside label:has-text(\"256 ГБ\")"
+        },
+        {
+          "wait": 2500
+        }
+      ],
+      "hotspots": {
+        "count": "[data-slot=\"collection-count\"]",
+        "card": "[data-slot=\"product-card\"] >> nth=1"
+      }
+    },
+    {
+      "name": "product",
+      "device": "desktop",
+      "url": "/products/iphone-17-pro",
+      "height": 1800,
+      "hotspots": {
+        "gallery": "[data-slot=\"product-gallery\"]",
+        "swatch": "a[role=\"radio\"][aria-label=\"Темно-синій\"]",
+        "buy": "[data-slot=\"product-form\"] button[type=\"submit\"]",
+        "panel": "[data-slot=\"product-info\"]",
+        "specs": "h2:has-text(\"Характеристики\")"
+      }
+    },
+    {
+      "name": "product-blue",
+      "device": "desktop",
+      "height": 1800,
+      "actions": [
+        {
+          "click": "a[role=\"radio\"][aria-label=\"Темно-синій\"]"
+        },
+        {
+          "wait": 2500
+        }
+      ],
+      "hotspots": {
+        "buy": "[data-slot=\"product-form\"] button[type=\"submit\"]"
+      }
+    },
+    {
+      "name": "cart",
+      "device": "desktop",
+      "height": 905,
+      "actions": [
+        {
+          "click": "[data-slot=\"product-form\"] button[type=\"submit\"]"
+        },
+        {
+          "waitFor": "[data-slot=\"sheet-content\"]"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "hotspots": {
+        "drawer": "[data-slot=\"sheet-content\"]"
+      }
+    },
+    {
+      "name": "m-home",
+      "device": "mobile",
+      "url": "/",
+      "height": 2000,
+      "hotspots": {
+        "burger": "button[aria-label=\"Відкрити меню\"]"
+      }
+    },
+    {
+      "name": "m-collection",
+      "device": "mobile",
+      "url": "/collections/iphone",
+      "height": 2000,
+      "hotspots": {
+        "filters": "button:has-text(\"Фільтри\")"
+      }
+    },
+    {
+      "name": "m-product",
+      "device": "mobile",
+      "url": "/products/iphone-17-pro",
+      "height": 2000,
+      "hotspots": {
+        "buy": "[data-slot=\"product-form\"] button[type=\"submit\"]"
+      }
+    },
+    {
+      "name": "search",
+      "device": "desktop",
+      "url": "/",
+      "height": 905,
+      "actions": [
+        {
+          "click": "header input"
+        },
+        {
+          "fill": ["header input", "iphone 17"]
+        },
+        {
+          "wait": 3000
+        }
+      ],
+      "hotspots": {
+        "search": "header input",
+        "suggest": "[role=\"listbox\"]"
+      }
+    },
+    {
+      "name": "collection-compare",
+      "device": "desktop",
+      "url": "/collections/iphone",
+      "height": 1800,
+      "actions": [
+        {
+          "click": "[data-slot=\"product-card\"] >> nth=0 >> [data-slot=\"compare-button\"]"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "[data-slot=\"product-card\"] >> nth=1 >> [data-slot=\"compare-button\"]"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "[data-slot=\"product-card\"] >> nth=2 >> [data-slot=\"wishlist-button\"]"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "hotspots": {
+        "compareA": "[data-slot=\"product-card\"] >> nth=0 >> [data-slot=\"compare-button\"]",
+        "compareB": "[data-slot=\"product-card\"] >> nth=1 >> [data-slot=\"compare-button\"]",
+        "wish": "[data-slot=\"product-card\"] >> nth=2 >> [data-slot=\"wishlist-button\"]",
+        "compareLink": "header a[href=\"/compare\"]"
+      }
+    },
+    {
+      "name": "compare",
+      "device": "desktop",
+      "url": "/compare",
+      "height": 1700,
+      "hotspots": {
+        "table": "table"
+      }
+    },
+    {
+      "name": "showroom",
+      "device": "desktop",
+      "url": "/",
+      "height": 1300,
+      "actions": [
+        {
+          "scrollIntoView": "section:has(h2:has-text(\"Шоурум\"))"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "hotspots": {
+        "showroom": "section:has(h2:has-text(\"Шоурум\"))"
+      }
+    },
+    {
+      "name": "blog",
+      "device": "desktop",
+      "url": "/blogs/blog",
+      "height": 1500
+    },
+    {
+      "name": "delivery",
+      "device": "desktop",
+      "url": "/pages/delivery",
+      "height": 1500
+    },
+    {
+      "name": "m-menu",
+      "device": "mobile",
+      "url": "/",
+      "actions": [
+        {
+          "click": "button[aria-label=\"Відкрити меню\"]"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "hotspots": {
+        "sheet": "[role=\"dialog\"]"
+      }
+    },
+    {
+      "name": "m-filters",
+      "device": "mobile",
+      "url": "/collections/iphone",
+      "actions": [
+        {
+          "click": "button:has-text(\"Фільтри\")"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "hotspots": {
+        "sheet": "[role=\"dialog\"]"
+      }
+    },
+    {
+      "name": "m-cart",
+      "device": "mobile",
+      "url": "/products/iphone-17-pro",
+      "actions": [
+        {
+          "click": "[data-slot=\"product-form\"] button[type=\"submit\"]"
+        },
+        {
+          "waitFor": "[role=\"dialog\"]"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "hotspots": {
+        "sheet": "[role=\"dialog\"]"
+      }
+    }
+  ]
+}

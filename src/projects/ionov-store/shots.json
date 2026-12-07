@@ -1,0 +1,470 @@
+{
+  "home": {
+    "file": "ionov-store/shots/home.jpeg",
+    "width": 1440,
+    "height": 4200,
+    "dpr": 2,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 1440,
+        "h": 73
+      },
+      "hero": {
+        "x": 0,
+        "y": 141,
+        "w": 1440,
+        "h": 723.8
+      },
+      "bento": {
+        "x": 0,
+        "y": 1143.9,
+        "w": 1440,
+        "h": 540
+      },
+      "countdown": {
+        "x": 1096,
+        "y": 1856.9,
+        "w": 280,
+        "h": 103.2
+      },
+      "popular": {
+        "x": 0,
+        "y": 2770.7,
+        "w": 1440,
+        "h": 1227.5
+      },
+      "search": {
+        "x": 430.8,
+        "y": 66,
+        "w": 707.3,
+        "h": 44
+      }
+    }
+  },
+  "collection": {
+    "file": "ionov-store/shots/collection.jpeg",
+    "width": 1440,
+    "height": 1800,
+    "dpr": 2,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 1440,
+        "h": 73
+      },
+      "filter": {
+        "x": 80,
+        "y": 894.8,
+        "w": 196,
+        "h": 44
+      },
+      "count": {
+        "x": 201.9,
+        "y": 409.2,
+        "w": 64,
+        "h": 24.8
+      }
+    }
+  },
+  "collection-filtered": {
+    "file": "ionov-store/shots/collection-filtered.jpeg",
+    "width": 1440,
+    "height": 1800,
+    "dpr": 2,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 1440,
+        "h": 73
+      },
+      "count": {
+        "x": 201.9,
+        "y": 409.2,
+        "w": 73.7,
+        "h": 24.8
+      },
+      "card": {
+        "x": 597,
+        "y": 624.8,
+        "w": 265,
+        "h": 500.5
+      }
+    }
+  },
+  "product": {
+    "file": "ionov-store/shots/product.jpeg",
+    "width": 1440,
+    "height": 1800,
+    "dpr": 2,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 1440,
+        "h": 73
+      },
+      "gallery": {
+        "x": 24,
+        "y": 185,
+        "w": 798,
+        "h": 706
+      },
+      "swatch": {
+        "x": 914,
+        "y": 551.3,
+        "w": 44,
+        "h": 44
+      },
+      "buy": {
+        "x": 870,
+        "y": 655.6,
+        "w": 522,
+        "h": 56
+      },
+      "panel": {
+        "x": 870,
+        "y": 209,
+        "w": 522,
+        "h": 426.6
+      },
+      "specs": {
+        "x": 56,
+        "y": 1258.5,
+        "w": 1328,
+        "h": 30.7
+      }
+    }
+  },
+  "product-blue": {
+    "file": "ionov-store/shots/product-blue.jpeg",
+    "width": 1440,
+    "height": 1800,
+    "dpr": 2,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 1440,
+        "h": 73
+      },
+      "buy": {
+        "x": 870,
+        "y": 655.6,
+        "w": 522,
+        "h": 56
+      }
+    }
+  },
+  "cart": {
+    "file": "ionov-store/shots/cart.jpeg",
+    "width": 1440,
+    "height": 905,
+    "dpr": 2,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 1440,
+        "h": 73
+      },
+      "drawer": {
+        "x": 992,
+        "y": 0,
+        "w": 448,
+        "h": 905
+      }
+    }
+  },
+  "m-home": {
+    "file": "ionov-store/shots/m-home.jpeg",
+    "width": 390,
+    "height": 2000,
+    "dpr": 3,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 390,
+        "h": 73
+      },
+      "bottomBar": {
+        "x": 0,
+        "y": 1935,
+        "w": 390,
+        "h": 65
+      },
+      "burger": {
+        "x": 4,
+        "y": 66,
+        "w": 44,
+        "h": 44
+      }
+    }
+  },
+  "m-collection": {
+    "file": "ionov-store/shots/m-collection.jpeg",
+    "width": 390,
+    "height": 2000,
+    "dpr": 3,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 390,
+        "h": 73
+      },
+      "bottomBar": {
+        "x": 0,
+        "y": 1935,
+        "w": 390,
+        "h": 65
+      },
+      "filters": {
+        "x": 12,
+        "y": 480.1,
+        "w": 194,
+        "h": 46
+      }
+    }
+  },
+  "m-product": {
+    "file": "ionov-store/shots/m-product.jpeg",
+    "width": 390,
+    "height": 2000,
+    "dpr": 3,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 390,
+        "h": 73
+      },
+      "bottomBar": {
+        "x": 0,
+        "y": 1935,
+        "w": 390,
+        "h": 65
+      },
+      "buy": {
+        "x": 28,
+        "y": 1137.5,
+        "w": 334,
+        "h": 56
+      }
+    }
+  },
+  "search": {
+    "file": "ionov-store/shots/search.jpeg",
+    "width": 1440,
+    "height": 905,
+    "dpr": 2,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 1440,
+        "h": 73
+      },
+      "search": {
+        "x": 430.8,
+        "y": 66,
+        "w": 679.2,
+        "h": 44
+      },
+      "suggest": {
+        "x": 401,
+        "y": 126,
+        "w": 703.2,
+        "h": 341.2
+      }
+    }
+  },
+  "collection-compare": {
+    "file": "ionov-store/shots/collection-compare.jpeg",
+    "width": 1440,
+    "height": 1800,
+    "dpr": 2,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 1440,
+        "h": 73
+      },
+      "compareA": {
+        "x": 525,
+        "y": 632.8,
+        "w": 36,
+        "h": 36
+      },
+      "compareB": {
+        "x": 802,
+        "y": 632.8,
+        "w": 36,
+        "h": 36
+      },
+      "wish": {
+        "x": 1079,
+        "y": 584.8,
+        "w": 36,
+        "h": 36
+      },
+      "compareLink": {
+        "x": 1135,
+        "y": 66,
+        "w": 44,
+        "h": 44
+      }
+    }
+  },
+  "compare": {
+    "file": "ionov-store/shots/compare.jpeg",
+    "width": 1440,
+    "height": 1700,
+    "dpr": 2,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 1440,
+        "h": 73
+      },
+      "table": {
+        "x": 24,
+        "y": 358.6,
+        "w": 928,
+        "h": 1895.5
+      }
+    }
+  },
+  "showroom": {
+    "file": "ionov-store/shots/showroom.jpeg",
+    "width": 1440,
+    "height": 1300,
+    "dpr": 2,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 73
+      },
+      "showroom": {
+        "x": 0,
+        "y": 139.6,
+        "w": 1440,
+        "h": 714.3
+      }
+    }
+  },
+  "blog": {
+    "file": "ionov-store/shots/blog.jpeg",
+    "width": 1440,
+    "height": 1500,
+    "dpr": 2,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 1440,
+        "h": 73
+      }
+    }
+  },
+  "delivery": {
+    "file": "ionov-store/shots/delivery.jpeg",
+    "width": 1440,
+    "height": 1500,
+    "dpr": 2,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 1440,
+        "h": 73
+      }
+    }
+  },
+  "m-menu": {
+    "file": "ionov-store/shots/m-menu.jpeg",
+    "width": 390,
+    "height": 844,
+    "dpr": 3,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 390,
+        "h": 73
+      },
+      "bottomBar": {
+        "x": 0,
+        "y": 779,
+        "w": 390,
+        "h": 65
+      },
+      "sheet": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      }
+    }
+  },
+  "m-filters": {
+    "file": "ionov-store/shots/m-filters.jpeg",
+    "width": 390,
+    "height": 844,
+    "dpr": 3,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 52,
+        "w": 390,
+        "h": 73
+      },
+      "bottomBar": {
+        "x": 0,
+        "y": 779,
+        "w": 390,
+        "h": 65
+      },
+      "sheet": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      }
+    }
+  },
+  "m-cart": {
+    "file": "ionov-store/shots/m-cart.jpeg",
+    "width": 390,
+    "height": 844,
+    "dpr": 3,
+    "hotspots": {
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 73
+      },
+      "bottomBar": {
+        "x": 0,
+        "y": 779,
+        "w": 390,
+        "h": 65
+      },
+      "sheet": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      }
+    }
+  }
+}

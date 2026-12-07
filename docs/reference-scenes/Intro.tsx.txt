@@ -1,0 +1,92 @@
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+
+import { Chip } from "../../../engine/components/Chip";
+import {
+  ScreenWall,
+  type WallCard,
+} from "../../../engine/components/ScreenWall";
+import { Sfx } from "../../../engine/components/Sfx";
+import { CLAMP, ramp } from "../../../engine/motion";
+import { COPY } from "../copy";
+import { Logo } from "../Logo";
+import { SHOTS } from "../shots";
+import { THEME } from "../theme";
+
+// Дванадцять «екранів» стіни: ті самі знімки, показані з різних місць сторінки.
+export const WALL: WallCard[] = [
+  { shot: SHOTS.home },
+  { shot: SHOTS.collection },
+  { shot: SHOTS.product, offsetY: 150 },
+  { shot: SHOTS.home, offsetY: 1140 },
+  { shot: SHOTS["collection-filtered"], offsetY: 560 },
+  { shot: SHOTS["product-blue"], offsetY: 150 },
+  { shot: SHOTS.home, offsetY: 1760 },
+  { shot: SHOTS.cart },
+  { shot: SHOTS.home, offsetY: 2770 },
+  { shot: SHOTS.collection, offsetY: 600 },
+  { shot: SHOTS.product, offsetY: 1150 },
+  { shot: SHOTS.home, offsetY: 3200 },
+];
+
+const Wall: React.FC = () => {
+  const frame = useCurrentFrame();
+  return <ScreenWall cards={WALL} opacity={ramp(frame, 0, 20, 0, 0.6)} />;
+};
+
+const AnimatedLogo: React.FC = () => {
+  const frame = useCurrentFrame();
+
+  return (
+    <Logo
+      fontSize={170}
+      stemStyle={{ scale: `1 ${ramp(frame, 10, 24)}` }}
+      appleStyle={{
+        opacity: ramp(frame, 18, 24),
+        translate: `0px ${interpolate(frame, [18, 38], [-90, 0], { ...CLAMP, easing: Easing.bounce })}px`,
+      }}
+      textStyle={{
+        opacity: ramp(frame, 14, 34),
+        translate: `${ramp(frame, 14, 34, -40, 0)}px 0px`,
+      }}
+    />
+  );
+};
+
+const Subtitle: React.FC = () => {
+  const frame = useCurrentFrame();
+
+  return (
+    <div
+      style={{
+        fontFamily: THEME.fonts.text,
+        fontWeight: 500,
+        fontSize: 48,
+        color: THEME.colors.ink,
+        opacity: ramp(frame, 34, 54),
+        translate: `0px ${ramp(frame, 34, 54, 26, 0)}px`,
+      }}
+    >
+      {COPY.intro.subtitle}
+    </div>
+  );
+};
+
+export const Intro: React.FC = () => (
+  <AbsoluteFill>
+    <Wall />
+    <AbsoluteFill
+      style={{ alignItems: "center", justifyContent: "center", gap: 44 }}
+    >
+      <AnimatedLogo />
+      <Subtitle />
+      <div style={{ display: "flex", gap: 18, marginTop: 14 }}>
+        {COPY.intro.chips.map((chip, index) => (
+          <Chip key={chip} from={48 + index * 8}>
+            {chip}
+          </Chip>
+        ))}
+      </div>
+    </AbsoluteFill>
+    <Sfx name="whoosh" at={8} volume={0.35} />
+  </AbsoluteFill>
+);

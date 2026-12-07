@@ -1,46 +1,76 @@
 {
   "color": "#f5a623",
   "scenes": [
+    { "type": "words", "words": ["iPHONE", "MAC", "iPAD", "WATCH"] },
     {
-      "type": "screen",
-      "label": "Ionov Store · Shopify Hydrogen",
-      "title": "Магазин\nтехніки Apple",
-      "shot": "home"
+      "type": "poster",
+      "lines": ["МАГАЗИН", "ТЕХНІКИ", "APPLE"],
+      "seal": { "text": "IONOV STORE · SHOPIFY HYDROGEN", "center": "2026" }
     },
     {
-      "type": "click",
-      "title": "Обрав колір —\nзмінилося фото",
-      "shot": "product",
-      "click": "swatch",
-      "after": "product-blue"
+      "type": "variants",
+      "title": "ОБЕРИ\nСВІЙ\nКОЛІР.",
+      "items": [
+        {
+          "name": "Космічний помаранчевий",
+          "color": "#F77E2D",
+          "background": "#EBD9CB",
+          "image": "ionov-store/cutouts/orange.png"
+        },
+        {
+          "name": "Темно-синій",
+          "color": "#31384A",
+          "background": "#C9CFDD",
+          "image": "ionov-store/cutouts/blue.png"
+        },
+        { "color": "#E3E4E6" }
+      ]
     },
     {
-      "type": "panel",
-      "title": "Кошик\nне перериває\nпокупку",
-      "shot": "cart",
-      "element": "drawer"
+      "type": "action",
+      "title": "КОШИК",
+      "subtitle": "В ОДИН КЛІК",
+      "button": "Купити",
+      "panel": {
+        "title": "Кошик",
+        "badge": "1",
+        "item": {
+          "name": "iPhone 17 Pro",
+          "details": "256 ГБ · Темно-синій",
+          "price": "64 999 ₴",
+          "image": "ionov-store/cutouts/blue.png"
+        },
+        "total": { "label": "Сума", "value": 64999, "suffix": "₴" },
+        "primary": "Оформити замовлення →",
+        "secondary": "shop Pay"
+      }
     },
     {
-      "type": "click",
-      "title": "Фільтри без\nперезавантаження",
-      "shot": "collection",
-      "click": "filter",
-      "after": "collection-filtered"
-    },
-    {
-      "type": "phones",
-      "title": "Увесь магазин — у телефоні",
-      "shots": ["m-home", "m-collection", "m-product"]
+      "type": "wall",
+      "title": "УВЕСЬ\nМАГАЗИН.",
+      "tiles": [
+        ["home", 0],
+        ["compare", 200],
+        ["blog", 0],
+        ["product", 1150],
+        ["collection", 300],
+        ["home", 1140],
+        ["showroom", 100],
+        ["search", 0],
+        ["product", 150],
+        ["home", 1800],
+        ["delivery", 0],
+        ["collection-filtered", 560],
+        ["home", 2770],
+        ["product-blue", 150],
+        ["cart", 0],
+        ["home", 3500]
+      ]
     },
     {
       "type": "end",
-      "title": "Ionov Store",
-      "stats": [
-        { "value": "1058", "label": "автотестів" },
-        { "value": "100", "label": "товарів у каталозі" }
-      ],
-      "chips": ["Shopify Hydrogen", "React Router 7", "Tailwind CSS 4"]
+      "title": "IONOV STORE",
+      "line": "SHOPIFY HYDROGEN · REACT ROUTER 7 · TAILWIND CSS 4"
     }
-  ],
-  "cover": { "desktop": "home", "mobile": "m-product" }
+  ]
 }

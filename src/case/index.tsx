@@ -1,153 +1,186 @@
-// Ролик кейсу: усе, що залежить від роботи, приходить пропсами з case.json і shots.json.
-// Запускається через npm run case (scripts/case.mjs).
+// Ролик кейсу у стилі «Типографіка»: усе, що залежить від роботи, приходить пропсами
+// з case.json і shots.json. Без звуку. Запускається через npm run case (scripts/case.mjs).
 import type React from "react";
 import {
   AbsoluteFill,
   Composition,
   registerRoot,
-  Series,
+  Sequence,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
 
-import { ShotView } from "../engine/components/ShotView";
-import { loadProjectFonts } from "../engine/project";
-import { CaseProvider, Phone, Screen, useCase, useShot } from "./parts";
+import { ActionScene } from "./action";
 import {
-  ClickScene,
+  CaseProvider,
+  Fonts,
+  FPS,
+  IN_OUT,
+  INK,
+  PUSH,
+  tween,
+  useCase,
+} from "./kit";
+import {
   EndScene,
-  PanelScene,
   PhonesScene,
+  PosterScene,
   ScreenScene,
+  Tiles,
+  VariantsScene,
+  WallScene,
+  WordsScene,
 } from "./scenes";
 import type { CaseProps, CaseScene } from "./types";
 
-const FPS = 30;
-const SECONDS: Record<CaseScene["type"], number> = {
-  screen: 3.5,
-  click: 4,
-  panel: 3,
-  phones: 3.5,
-  end: 3.5,
-};
-const frames = (scene: CaseScene) =>
-  Math.round((scene.seconds ?? SECONDS[scene.type]) * FPS);
-
-const CYRILLIC = "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116";
-const LATIN =
-  "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
-
-function loadFonts(id: string): void {
-  loadProjectFonts({
-    id,
-    fonts: ["Unbounded", "Onest"].flatMap((family) =>
-      [
-        ["latin", LATIN],
-        ["cyrillic", CYRILLIC],
-      ].map(([subset, unicodeRange]) => ({
-        family,
-        file: `${family.toLowerCase()}-${subset}-wght-normal.woff2`,
-        weight: "100 900",
-        unicodeRange,
-      })),
-    ),
-  });
-}
-
-const Scene: React.FC<{ scene: CaseScene; accent: boolean }> = ({
+const Scene: React.FC<{ scene: CaseScene; onColor: boolean }> = ({
   scene,
-  accent,
+  onColor,
 }) => {
   switch (scene.type) {
+    case "words":
+      return <WordsScene scene={scene} />;
+    case "poster":
+      return <PosterScene scene={scene} />;
+    case "variants":
+      return <VariantsScene scene={scene} />;
+    case "action":
+      return <ActionScene scene={scene} />;
     case "screen":
-      return <ScreenScene scene={scene} accent={accent} />;
-    case "click":
-      return <ClickScene scene={scene} accent={accent} />;
-    case "panel":
-      return <PanelScene scene={scene} accent={accent} />;
+      return <ScreenScene scene={scene} onColor={onColor} />;
     case "phones":
-      return <PhonesScene scene={scene} accent={accent} />;
+      return <PhonesScene scene={scene} onColor={onColor} />;
+    case "wall":
+      return <WallScene scene={scene} />;
     case "end":
-      return <EndScene scene={scene} accent={accent} />;
+      return <EndScene scene={scene} />;
   }
 };
 
-const Video: React.FC<CaseProps> = (props) => {
-  loadFonts(props.id);
-  return (
-    <CaseProvider value={props}>
-      <Series>
-        {props.data.scenes.map((scene, i) => (
-          <Series.Sequence key={i} durationInFrames={frames(scene)}>
-            {/* Тло чергується: колір проєкту, нейтральне, колір проєкту… */}
-            <Scene scene={scene} accent={i % 2 === 0} />
-          </Series.Sequence>
-        ))}
-      </Series>
-    </CaseProvider>
-  );
-};
-
-const CoverScreens: React.FC = () => {
-  const { data } = useCase();
+/** Наступна сцена наїжджає знизу, попередня трохи відходить угору. */
+const Push: React.FC<{
+  enter: boolean;
+  exitAt: number | null;
+  children: React.ReactNode;
+}> = ({ enter, exitAt, children }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-  // 0 → 1 → 0 за цикл: перший і останній кадри збігаються.
-  const wave = (1 - Math.cos((frame / durationInFrames) * Math.PI * 2)) / 2;
-  const { desktop, mobile } = data.cover;
+  const incoming = enter ? tween(frame, 0, PUSH, 1080, 0, IN_OUT) : 0;
+  const outgoing =
+    exitAt === null ? 0 : tween(frame, exitAt, PUSH, 0, -324, IN_OUT);
   return (
-    <AbsoluteFill style={{ background: data.color }}>
-      {desktop ? (
-        <>
-          <CoverDesktop name={desktop} scroll={wave * 420} />
-          {mobile ? (
-            <Phone
-              name={mobile}
-              width={370}
-              scroll={wave * 220}
-              style={{ left: 1130, top: 300 }}
-            />
-          ) : null}
-        </>
-      ) : mobile ? (
-        <Phone
-          name={mobile}
-          width={560}
-          scroll={wave * 300}
-          style={{ left: 520, top: 90 }}
-        />
-      ) : null}
+    <AbsoluteFill
+      style={{ translate: `0 ${incoming + outgoing}px`, overflow: "hidden" }}
+    >
+      {children}
     </AbsoluteFill>
   );
 };
 
-const CoverDesktop: React.FC<{ name: string; scroll: number }> = ({
-  name,
-  scroll,
-}) => (
-  <Screen width={1500} height={960} style={{ left: 110, top: 110 }}>
-    <ShotView
-      shot={useShot(name)}
-      width={1500}
-      height={960}
-      scroll={scroll}
-      pinBottom={null}
-    />
-  </Screen>
-);
+/** Фінал відкривається темними стрічками: непарні згори, парні знизу. */
+const Strips: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const frame = useCurrentFrame();
+  const width = 1920 / 6;
+  return (
+    <>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: i * width,
+            top: 0,
+            // Піксель внахлест, щоб між стрічками не лишалося щілини.
+            width: width + 1,
+            height: 1080,
+            background: INK,
+            translate: `0 ${(i % 2 ? 1 : -1) * tween(frame, i * 3, PUSH - 12, 100, 0, IN_OUT)}%`,
+          }}
+        />
+      ))}
+      {/* Вміст малюється один раз: копії по стрічках лишали шви на літерах. */}
+      {children}
+    </>
+  );
+};
 
-/** Картка для сітки портфоліо: без тексту — назву й стек показує сам сайт. */
+const Video: React.FC<CaseProps> = (props) => {
+  const { scenes } = props.data;
+  let start = 0;
+  return (
+    <CaseProvider value={props}>
+      <Fonts id={props.id}>
+        <AbsoluteFill style={{ background: INK }}>
+          {scenes.map((scene, i) => {
+            // Сцена з'являється раніше за свою частку: перехід закінчується точно на удар.
+            const lead = i ? PUSH : 0;
+            const from = start - lead;
+            const length = props.frames[i] + lead;
+            start += props.frames[i];
+            const covered = scenes[i + 1]?.type === "end";
+            const last = i === scenes.length - 1;
+            const body = <Scene scene={scene} onColor={i % 2 === 0} />;
+            return (
+              <Sequence key={i} from={from} durationInFrames={length}>
+                {scene.type === "end" ? (
+                  <Strips>{body}</Strips>
+                ) : (
+                  <Push
+                    enter={i > 0}
+                    // Перед фіналом сцена лишається на місці: її накривають стрічки.
+                    exitAt={covered || last ? null : length - PUSH}
+                  >
+                    {body}
+                  </Push>
+                )}
+              </Sequence>
+            );
+          })}
+        </AbsoluteFill>
+      </Fonts>
+    </CaseProvider>
+  );
+};
+
+/** Картка для сітки портфоліо: стіна сторінок без тексту. */
+const Wave: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const { data, accent } = useCase();
+  // 0 → 1 → 0 за цикл: перший і останній кадри збігаються.
+  const wave = (1 - Math.cos((frame / durationInFrames) * Math.PI * 2)) / 2;
+  const wall = data.scenes.find((scene) => scene.type === "wall");
+  return (
+    <AbsoluteFill style={{ background: accent, overflow: "hidden" }}>
+      <div
+        style={{
+          position: "absolute",
+          left: -160,
+          top: -40,
+          width: 1920,
+          height: 1080,
+        }}
+      >
+        <Tiles
+          tiles={wall?.type === "wall" ? wall.tiles : undefined}
+          shift={wave * 200 - 100}
+        />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const Cover: React.FC<CaseProps> = (props) => (
   <CaseProvider value={props}>
-    <CoverScreens />
+    <Wave />
   </CaseProvider>
 );
 
 const EMPTY: CaseProps = {
   id: "ionov-store",
-  data: { color: "#F5A623", scenes: [], cover: {} },
+  data: { color: "#F5A623", scenes: [] },
   shots: {},
   siteColor: "#121212",
+  frames: [],
 };
 
 const Root: React.FC = () => (
@@ -163,17 +196,17 @@ const Root: React.FC = () => (
       calculateMetadata={({ props }) => ({
         durationInFrames: Math.max(
           1,
-          props.data.scenes.reduce((sum, scene) => sum + frames(scene), 0),
+          props.frames.reduce((sum, length) => sum + length, 0),
         ),
       })}
     />
     <Composition
       id="case-cover"
       component={Cover}
-      fps={FPS}
+      fps={30}
       width={1600}
       height={1000}
-      durationInFrames={FPS * 6}
+      durationInFrames={180}
       defaultProps={EMPTY}
     />
   </>

@@ -475,7 +475,17 @@
     }
   ],
   "cover": {
-    "desktop": "home",
-    "mobile": "m-product"
+    "screens": [
+      "home",
+      "product",
+      "collection",
+      "compare",
+      "showroom"
+    ],
+    "phones": [
+      "m-product",
+      "m-home",
+      "m-collection"
+    ]
   }
 }

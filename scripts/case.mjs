@@ -3,6 +3,7 @@
 // Стиль задає поле "style" у файлі: "brutal" (типовий для нових проєктів) або "typography".
 // Тексти й порядок сцен — src/projects/<id>/case.json; якщо його немає, створюється чернетка.
 // --preview: лише по одному стоп-кадру на сцену (швидка перевірка перед рендером).
+// --cover-only: лише петля й картинка-прев'ю.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -446,13 +447,14 @@ if (flags.preview) {
   console.log(`\nСтоп-кадри в ${outDir}/ (preview-N.jpg, cover.jpg)`);
 } else {
   const render = [`--concurrency=${concurrency}`, "--muted"];
-  remotion("render", composition, `${outDir}/video.mp4`, render);
+  if (!flags["cover-only"])
+    remotion("render", composition, `${outDir}/video.mp4`, render);
   remotion("still", `${composition}-cover`, `${outDir}/cover.jpg`);
-  // Петля для сітки робіт показується дрібно: половинний розмір легший і рендериться швидше.
+  // Петля для сітки робіт: 1200×750 — різка на картці й удвічі легша за повний розмір.
   remotion("render", `${composition}-cover`, `${outDir}/loop.mp4`, [
     ...render,
-    "--scale=0.5",
-    "--crf=24",
+    "--scale=0.75",
+    "--crf=22",
   ]);
   console.log(`
 Готово, ${outDir}/:

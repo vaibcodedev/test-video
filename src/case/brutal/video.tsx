@@ -10,6 +10,7 @@ import {
   useVideoConfig,
 } from "remotion";
 
+import type { Shot } from "../../engine/types";
 import { tween } from "../kit";
 import {
   BLACK,
@@ -861,68 +862,204 @@ export const BrutalVideo: React.FC<BrutalProps> = (props) => (
   </BrutalProvider>
 );
 
-/** Картка для сітки портфоліо: вікно з сайтом і телефон; прокрутка туди й назад. */
+// ───── Петля для сітки портфоліо: колода вікон, верхнє відлітає, наступне стає на його місце ─────
+/** Скільки кадрів (30 fps) припадає на один екран і скільки з них триває перекладання. */
+const HOLD = 40;
+const FLIP = 15;
+
+/** Екрани колоди: з cover.screens, інакше — широкі сторінки, які показує ролик. */
+export function coverScreens(
+  data: BrutalData,
+  shots: Record<string, Shot>,
+): string[] {
+  const wide = (name: string) => (shots[name]?.width ?? 0) >= 600;
+  const shown = data.sections.flatMap((section) =>
+    section.type === "page" ? section.steps.map((step) => step.shot) : [],
+  );
+  const list =
+    data.cover?.screens ??
+    [...new Set([data.cover?.desktop ?? "", ...shown])].filter(wide);
+  const names = (list.length ? list : Object.keys(shots)).slice(0, 6);
+  // Менше чотирьох карток — задня з'являлася б на очах: повторюємо коло.
+  const deck = [...names];
+  while (deck.length && deck.length < 4) deck.push(...names);
+  return deck;
+}
+
+export const coverFrames = (data: BrutalData, shots: Record<string, Shot>) =>
+  Math.max(1, coverScreens(data, shots).length) * HOLD;
+
+const panel: React.CSSProperties = {
+  position: "absolute",
+  overflow: "hidden",
+  border: `6px solid ${BLACK}`,
+  boxShadow: `16px 16px 0 ${BLACK}`,
+  background: WHITE,
+};
+
+/** Знімок сторінки згори, без прокрутки. */
+const Screen: React.FC<{ name: string; w: number; h: number }> = ({
+  name,
+  w,
+  h,
+}) => {
+  const { shots } = useBrutal();
+  return (
+    <div style={{ position: "relative", width: w, height: h }}>
+      <Frame
+        view={{
+          at: 0,
+          shot: name,
+          x: shotOf(shots, name).width / 2,
+          y: 0,
+          zoom: 1,
+        }}
+        w={w}
+        h={h}
+      />
+    </div>
+  );
+};
+
 const Card: React.FC = () => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const { data, shots, accent } = useBrutal();
-  const wave = (1 - Math.cos((frame / durationInFrames) * Math.PI * 2)) / 2;
-  const names = Object.keys(shots);
-  const desktop =
-    data.cover?.desktop ?? names.find((name) => shots[name].width >= 600);
-  const mobile =
-    data.cover?.mobile ?? names.find((name) => shots[name].width < 600);
-  const panel: React.CSSProperties = {
-    position: "absolute",
-    overflow: "hidden",
-    border: `6px solid ${BLACK}`,
-    boxShadow: `18px 18px 0 ${BLACK}`,
-  };
-  const screen = (name: string, w: number, h: number) => (
-    <Frame
-      view={{
-        at: 0,
-        shot: name,
-        x: shots[name].width / 2,
-        y: (shots[name].width * (h / w)) / 2 + wave * 420,
-        zoom: 1,
-      }}
-      w={w}
-      h={h}
-    />
-  );
+  const screens = coverScreens(data, shots);
+  const phones = (
+    data.cover?.phones ??
+    Object.keys(shots).filter((name) => shots[name].width < 600)
+  ).slice(0, 4);
+  // Зсув на пів кроку: нульовий кадр (картинка-прев'ю) — спокійна колода.
+  const time = (frame + 12) % durationInFrames;
+  const step = Math.floor(time / HOLD);
+  const flip = tween(time - step * HOLD, HOLD - FLIP, FLIP, 0, 1, MOVE);
+
+  const width = phones.length ? 1140 : 1200;
+  const inner = { w: width - 12, h: Math.round((width - 12) / 1.6) };
+  const left = phones.length ? 90 : 156;
+  const sprites = ["star", "heart", "bolt", "check"] as const;
+
   return (
-    <AbsoluteFill style={{ background: accent }}>
-      {desktop ? (
+    <AbsoluteFill style={{ background: accent, overflow: "hidden" }}>
+      {screens.map((name, i) => {
+        const order = (i - step + screens.length) % screens.length;
+        const front = order === 0;
+        // Глибше другої картки всі лежать одна під одною й не видні.
+        const depth = front ? 0 : Math.min(2, order - flip);
+        const out = front ? flip : 0;
+        return (
+          <div
+            key={i}
+            style={{
+              ...panel,
+              left: left + depth * 46 - out * 1750,
+              top: 160 - depth * 46 + out * 120,
+              width,
+              height: inner.h + 52 + 12,
+              rotate: `${depth * (depth > 1 ? -0.4 : 1.1) - out * 14}deg`,
+              scale: String(1 - depth * 0.035),
+              zIndex: screens.length - order,
+            }}
+          >
+            <div
+              style={{
+                height: 52,
+                display: "flex",
+                alignItems: "center",
+                gap: 14,
+                padding: "0 20px",
+                borderBottom: `6px solid ${BLACK}`,
+                boxSizing: "border-box",
+              }}
+            >
+              {[accent, WHITE, BLACK].map((color, j) => (
+                <span
+                  key={j}
+                  style={{
+                    width: 18,
+                    height: 18,
+                    background: color,
+                    border: `3px solid ${BLACK}`,
+                  }}
+                />
+              ))}
+            </div>
+            <Screen name={name} w={inner.w} h={inner.h} />
+          </div>
+        );
+      })}
+      {phones.length ? (
         <div
           style={{
             ...panel,
-            // Без телефона (настільний застосунок) вікно стає по центру.
-            left: mobile ? 100 : 147,
-            top: 100,
-            width: 1300,
-            height: 800,
+            left: 1200,
+            top: 260,
+            width: 332,
+            height: 680,
+            borderRadius: 50,
+            zIndex: screens.length + 1,
           }}
         >
-          {screen(desktop, 1288, 788)}
+          {/* Телефон міняє екран разом із колодою: новий виїжджає знизу. */}
+          {[0, 1].map((next) => (
+            <div
+              key={next}
+              style={{
+                position: "absolute",
+                inset: 0,
+                translate: `0 ${next ? (1 - flip) * 100 : 0}%`,
+              }}
+            >
+              <Screen
+                name={phones[(step + next) % phones.length]}
+                w={320}
+                h={668}
+              />
+            </div>
+          ))}
         </div>
       ) : null}
-      {mobile ? (
-        <div
-          style={{
-            ...panel,
-            left: 1160,
-            top: 230,
-            width: 340,
-            height: 700,
-            borderRadius: 48,
-          }}
-        >
-          {screen(mobile, 328, 688)}
-        </div>
-      ) : null}
-      <Sticker from={-20} to={10000} x={1440} y={60} tilt={8} sprite="star" />
+      <div style={{ position: "absolute", zIndex: screens.length + 2 }}>
+        <Pop
+          time={time - step * HOLD}
+          name={sprites[step % sprites.length]}
+          left={step % 2 ? 50 : left + width - 60}
+          top={step % 2 ? 780 : 60}
+        />
+      </div>
     </AbsoluteFill>
+  );
+};
+
+/** Спрайт вискакує «кадрами» після зміни екрана й ховається перед наступною. */
+const Pop: React.FC<{
+  time: number;
+  name: "star" | "heart" | "bolt" | "check";
+  left: number;
+  top: number;
+}> = ({ time, name, left, top }) => {
+  const sizes = [0.5, 1.2, 0.92, 1];
+  const end = HOLD - FLIP;
+  if (time < 2 || time >= end + 4) return null;
+  const scale =
+    time >= end ? 0.6 : sizes[Math.min(3, Math.floor((time - 2) / 2))];
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left,
+        top,
+        padding: 20,
+        background: WHITE,
+        border: `6px solid ${BLACK}`,
+        boxShadow: `10px 10px 0 ${BLACK}`,
+        scale: String(scale),
+        rotate: "-8deg",
+      }}
+    >
+      <Pixels name={name} px={11} />
+    </div>
   );
 };
 

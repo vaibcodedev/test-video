@@ -10,6 +10,7 @@
 ```bash
 npm run case -- https://my-site.com          # сайт по ссылке (или id проекта, или папка input/<id>/)
 npm run case -- my-site --preview            # быстро: по одному кадру на раздел
+npm run case -- my-site --cover-only         # только петля и картинка-превью
 npm run case -- my-site --concurrency=2      # готовые файлы в out/my-site/case/
 ```
 

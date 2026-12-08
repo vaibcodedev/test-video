@@ -1,6 +1,8 @@
 // Знімки Vault (Electron) для ролика: зібраний застосунок із ЧИСТОЮ тимчасовою папкою даних
 // і демо-набором із його «Тестового режиму». Робоча база й встановлений Vault не чіпаються.
 //   node src/projects/vault/capture.mjs                 знімки → public/vault/shots, shots.json
+//   node src/projects/vault/capture.mjs --lang=en       англійські знімки → проєкт vault-en. Vault має
+//        лише український інтерфейс: тексти на екрані підміняються за en.json перед самим знімком.
 //   node src/projects/vault/capture.mjs --explore=<тека>   огляд усіх розділів
 // VAULT_DIR — шлях до репозиторію застосунку (типово ~/Desktop/test-all-electrone).
 import fs from "node:fs";
@@ -21,7 +23,10 @@ const explore = process.argv
 const WIDTH = 1440;
 const HEIGHT = 900;
 const DPR = 2;
-const SHOTS_DIR = path.join(ROOT, "public/vault/shots");
+const EN = process.argv.includes("--lang=en");
+const ID = EN ? "vault-en" : "vault";
+const SHOTS_DIR = path.join(ROOT, `public/${ID}/shots`);
+const PROJECT_DIR = path.join(ROOT, "src/projects", ID);
 
 const load = (file) => import(pathToFileURL(path.join(APP, file)).href);
 
@@ -326,12 +331,77 @@ async function enrich({ rpc }) {
   ]);
 }
 
+/** Дати й числа англійською: застосунок форматує їх локаллю «uk». */
+function englishLocale() {
+  const swap = (locale) =>
+    locale === undefined || /^uk/.test(String(locale)) ? "en-GB" : locale;
+  for (const name of [
+    "DateTimeFormat",
+    "NumberFormat",
+    "RelativeTimeFormat",
+    "PluralRules",
+  ]) {
+    const Original = Intl[name];
+    const Patched = function (locale, options) {
+      return new Original(swap(locale), options);
+    };
+    Patched.prototype = Original.prototype;
+    Patched.supportedLocalesOf = Original.supportedLocalesOf;
+    Intl[name] = Patched;
+  }
+  for (const [type, method] of [
+    [Date, "toLocaleDateString"],
+    [Date, "toLocaleTimeString"],
+    [Date, "toLocaleString"],
+    [Number, "toLocaleString"],
+  ]) {
+    const original = type.prototype[method];
+    type.prototype[method] = function (locale, options) {
+      return original.call(this, swap(locale), options);
+    };
+  }
+}
+
+/** Підміняє тексти на сторінці за словником; повертає те, що лишилося неперекладеним. */
+function translatePage({ exact, patterns }) {
+  const cyrillic = /[\u0400-\u04FF]/;
+  const rules = patterns.map(([from, to]) => [new RegExp(from, "g"), to]);
+  const left = new Set();
+  const translate = (value) => {
+    const key = value.replace(/\s+/g, " ").trim();
+    if (!cyrillic.test(key)) return null;
+    let result = exact[key];
+    if (result === undefined) {
+      result = key;
+      for (const [from, to] of rules) result = result.replace(from, to);
+    }
+    if (cyrillic.test(result)) left.add(key);
+    const lead = /^\s/.test(value) ? " " : "";
+    const tail = /\s$/.test(value) ? " " : "";
+    return lead + result + tail;
+  };
+  for (const element of document.querySelectorAll("body *")) {
+    const texts = [...element.childNodes].filter((node) => node.nodeType === 3);
+    if (!texts.length) continue;
+    // React ділить фразу на кілька вузлів («Готово », «0», « з », «1»): перекладаємо цілою.
+    const whole = [...element.childNodes].every((node) => node.nodeType !== 1);
+    for (const group of whole ? [texts] : texts.map((node) => [node])) {
+      const result = translate(group.map((node) => node.nodeValue).join(""));
+      if (result === null) continue;
+      group[0].nodeValue = result;
+      for (const node of group.slice(1)) node.nodeValue = "";
+    }
+  }
+  for (const input of document.querySelectorAll("[placeholder]")) {
+    const result = translate(input.getAttribute("placeholder"));
+    if (result !== null) input.setAttribute("placeholder", result);
+  }
+  return [...left];
+}
+
 /** CSS-прямокутник елемента (для наїздів і кліків) або нічого. */
-async function box(win, locator, name) {
-  const rect = await locator
-    .first()
-    .boundingBox({ timeout: 3000 })
-    .catch(() => null);
+async function box(handle, name) {
+  const rect = handle ? await handle.boundingBox() : null;
   if (!rect) console.log(`  ! елемент «${name}» не знайдено`);
   return rect
     ? {
@@ -349,15 +419,38 @@ async function capture() {
   await enrich(vault);
   fs.rmSync(SHOTS_DIR, { recursive: true, force: true });
   fs.mkdirSync(SHOTS_DIR, { recursive: true });
+  fs.mkdirSync(PROJECT_DIR, { recursive: true });
   const shots = {};
+  const dictionary = EN
+    ? JSON.parse(
+        fs.readFileSync(path.join(import.meta.dirname, "en.json"), "utf8"),
+      )
+    : null;
+  const untranslated = new Set();
+  if (EN) {
+    await win.addInitScript(englishLocale);
+    await win.reload();
+    await win.waitForTimeout(1500);
+  }
 
   const snap = async (name, spots = {}) => {
     // Курсор осторонь: щоб у кадрі не було підсвічувань від наведення.
     await win.mouse.move(WIDTH - 2, HEIGHT - 2);
     await win.waitForTimeout(500);
+    const handles = {};
+    for (const [key, locator] of Object.entries(spots))
+      handles[key] = await locator
+        .first()
+        .elementHandle({ timeout: 3000 })
+        .catch(() => null);
+    if (EN) {
+      for (const text of await win.evaluate(translatePage, dictionary))
+        untranslated.add(text);
+      await win.waitForTimeout(300);
+    }
     const hotspots = {};
-    for (const [key, locator] of Object.entries(spots)) {
-      const rect = await box(win, locator, `${name}.${key}`);
+    for (const [key, handle] of Object.entries(handles)) {
+      const rect = await box(handle, `${name}.${key}`);
       if (rect) hotspots[key] = rect;
     }
     const file = path.join(SHOTS_DIR, `${name}.jpeg`);
@@ -373,13 +466,18 @@ async function capture() {
       at += 2 + bytes.readUInt16BE(at + 2);
     const pixels = bytes.readUInt16BE(at + 7);
     shots[name] = {
-      file: `vault/shots/${name}.jpeg`,
+      file: `${ID}/shots/${name}.jpeg`,
       width: WIDTH,
       height: HEIGHT,
       dpr: pixels / WIDTH,
       hotspots,
     };
     console.log(`✓ ${name}  ${pixels}px  ${Object.keys(hotspots).join(", ")}`);
+    // Після підміни текстів сторінку треба намалювати наново.
+    if (EN) {
+      await win.reload();
+      await win.waitForTimeout(1200);
+    }
   };
 
   const card = (text) =>
@@ -449,10 +547,15 @@ async function capture() {
   await snap("home-light", { tasks: card("прострочен") });
 
   fs.writeFileSync(
-    path.join(import.meta.dirname, "shots.json"),
+    path.join(PROJECT_DIR, "shots.json"),
     JSON.stringify(shots, null, 2) + "\n",
   );
   console.log("Результати пошуку:", JSON.stringify(results));
+  if (EN)
+    console.log(
+      `Без перекладу (${untranslated.size}):`,
+      JSON.stringify([...untranslated]),
+    );
   await vault.close();
 }
 

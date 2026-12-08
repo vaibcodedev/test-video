@@ -1,0 +1,354 @@
+{
+  "style": "brutal",
+  "color": "#d4f542",
+  "brand": "vault",
+  "ticker": [
+    "ELECTRON",
+    "REACT 19",
+    "TYPESCRIPT",
+    "SQLITE",
+    "DRIZZLE ORM",
+    "TAILWIND CSS 4",
+    "SHADCN/UI",
+    "ZUSTAND",
+    "TANSTACK QUERY",
+    "PLAYWRIGHT"
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "words": [
+        "PERSONAL",
+        "KNOWLEDGE",
+        "BASE"
+      ],
+      "sticker": "Vault"
+    },
+    {
+      "type": "page",
+      "title": "HOME",
+      "url": "/",
+      "steps": [
+        {
+          "shot": "home",
+          "seconds": 1.4,
+          "focus": [
+            720,
+            300
+          ],
+          "stickers": [
+            {
+              "sprite": "star",
+              "at": "bl"
+            }
+          ]
+        },
+        {
+          "shot": "home",
+          "seconds": 1.9,
+          "focus": [
+            720,
+            300
+          ],
+          "lift": [
+            [
+              288,
+              68,
+              643,
+              370
+            ],
+            [
+              943,
+              68,
+              456,
+              370
+            ]
+          ]
+        },
+        {
+          "shot": "home",
+          "seconds": 1.6,
+          "focus": [
+            742,
+            590
+          ],
+          "zoom": 1.55,
+          "stickers": [
+            {
+              "text": "QUICK ACTIONS",
+              "accent": true,
+              "at": "bl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "search",
+      "title": "SEARCH",
+      "query": "electron",
+      "select": 2,
+      "stickers": [
+        {
+          "text": "CTRL + K",
+          "accent": true,
+          "at": "tr"
+        }
+      ],
+      "results": [
+        {
+          "name": "Electron and SQLite course",
+          "price": "Idea"
+        },
+        {
+          "name": "Electron security checklist",
+          "price": "Bookmark"
+        },
+        {
+          "name": "Vite can't resolve the @shared alias",
+          "price": "Fix"
+        },
+        {
+          "name": "CSP blocks images",
+          "price": "Fix"
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "title": "BOARDS",
+      "url": "/boards",
+      "steps": [
+        {
+          "shot": "board",
+          "seconds": 1.4,
+          "focus": [
+            720,
+            0
+          ]
+        },
+        {
+          "shot": "board",
+          "seconds": 1.2,
+          "focus": [
+            560,
+            420
+          ],
+          "zoom": 1.45,
+          "click": "urgent"
+        },
+        {
+          "shot": "board",
+          "seconds": 2.4,
+          "focus": [
+            720,
+            0
+          ],
+          "drawer": {
+            "shot": "card",
+            "element": "pane"
+          },
+          "stickers": [
+            {
+              "sprite": "check",
+              "text": "CHECKLIST & TIMER",
+              "accent": true,
+              "at": "bl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "columns",
+      "title": "KNOWLEDGE BASE",
+      "stickers": [
+        {
+          "sprite": "heart",
+          "at": "tr"
+        }
+      ],
+      "items": [
+        {
+          "shot": "snippets",
+          "url": "/snippets",
+          "x": 622
+        },
+        {
+          "shot": "claude",
+          "url": "/claude",
+          "x": 622
+        },
+        {
+          "shot": "fixes",
+          "url": "/fixes",
+          "x": 622
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "title": "FINANCE",
+      "url": "/finance",
+      "steps": [
+        {
+          "shot": "finance",
+          "seconds": 1.2,
+          "focus": [
+            720,
+            0
+          ]
+        },
+        {
+          "shot": "finance",
+          "seconds": 1.7,
+          "focus": [
+            720,
+            0
+          ],
+          "lift": [
+            [
+              296,
+              188,
+              211,
+              203
+            ],
+            [
+              1187,
+              188,
+              211,
+              203
+            ]
+          ]
+        },
+        {
+          "shot": "finance",
+          "seconds": 1.8,
+          "focus": "chart",
+          "zoom": 1.28,
+          "stickers": [
+            {
+              "sprite": "bolt",
+              "text": "YEARLY INCOME",
+              "accent": true,
+              "at": "tr"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "title": "CALENDAR",
+      "url": "/calendar",
+      "steps": [
+        {
+          "shot": "calendar",
+          "seconds": 1.1,
+          "focus": [
+            720,
+            0
+          ],
+          "slide": true
+        },
+        {
+          "shot": "calendar",
+          "seconds": 1.6,
+          "focus": [
+            804,
+            260
+          ],
+          "zoom": 1.4,
+          "stickers": [
+            {
+              "text": "DEADLINES & PAYMENTS",
+              "x": 1300,
+              "y": 850
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "title": "TWO THEMES",
+      "url": "/",
+      "steps": [
+        {
+          "shot": "home",
+          "seconds": 1.0,
+          "focus": [
+            720,
+            0
+          ],
+          "slide": true
+        },
+        {
+          "shot": "home-light",
+          "seconds": 1.8,
+          "focus": [
+            720,
+            0
+          ],
+          "slide": true,
+          "stickers": [
+            {
+              "sprite": "star",
+              "at": "tr"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "stats",
+      "title": "UNDER THE HOOD",
+      "items": [
+        {
+          "value": "SQLite",
+          "label": "local database",
+          "sprite": "check"
+        },
+        {
+          "value": "FTS5",
+          "label": "full-text search",
+          "sprite": "bolt"
+        },
+        {
+          "value": "Electron",
+          "label": "Windows app",
+          "sprite": "star"
+        }
+      ]
+    },
+    {
+      "type": "logo",
+      "text": "Vault",
+      "line": "A developer’s personal knowledge base",
+      "stickers": [
+        {
+          "sprite": "star",
+          "x": 170,
+          "y": 190,
+          "delay": 70
+        },
+        {
+          "sprite": "heart",
+          "x": 1590,
+          "y": 760,
+          "delay": 84
+        }
+      ]
+    }
+  ],
+  "cover": {
+    "screens": [
+      "home",
+      "board",
+      "finance",
+      "snippets",
+      "home-light"
+    ],
+    "phones": []
+  }
+}

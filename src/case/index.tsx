@@ -12,7 +12,7 @@ import {
 
 import { ActionScene } from "./action";
 import type { BrutalProps } from "./brutal/types";
-import { BrutalCover, BrutalVideo } from "./brutal/video";
+import { BrutalCover, BrutalVideo, coverFrames } from "./brutal/video";
 import {
   CaseProvider,
   Fonts,
@@ -219,6 +219,9 @@ const Root: React.FC = () => (
       height={1000}
       durationInFrames={180}
       defaultProps={EMPTY_BRUTAL}
+      calculateMetadata={({ props }) => ({
+        durationInFrames: coverFrames(props.data, props.shots),
+      })}
     />
     <Composition
       id="case"

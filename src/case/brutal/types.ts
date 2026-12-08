@@ -107,7 +107,12 @@ export type BrutalData = {
   /** Біжучий рядок унизу. */
   ticker?: string[];
   sections: Section[];
-  cover?: { desktop?: string; mobile?: string };
+  /** Петля й картинка-прев'ю: які екрани гортати (без нього — сторінки з ролика). */
+  cover?: {
+    desktop?: string;
+    screens?: string[];
+    phones?: string[];
+  };
 };
 
 export type BrutalProps = {

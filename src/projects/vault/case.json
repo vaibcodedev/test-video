@@ -342,6 +342,13 @@
     }
   ],
   "cover": {
-    "desktop": "home"
+    "screens": [
+      "home",
+      "board",
+      "finance",
+      "snippets",
+      "home-light"
+    ],
+    "phones": []
   }
 }

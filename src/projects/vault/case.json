@@ -1,0 +1,347 @@
+{
+  "style": "brutal",
+  "color": "#d4f542",
+  "brand": "vault",
+  "ticker": [
+    "ELECTRON",
+    "REACT 19",
+    "TYPESCRIPT",
+    "SQLITE",
+    "DRIZZLE ORM",
+    "TAILWIND CSS 4",
+    "SHADCN/UI",
+    "ZUSTAND",
+    "TANSTACK QUERY",
+    "PLAYWRIGHT"
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "words": [
+        "ОСОБИСТА",
+        "БАЗА",
+        "ЗНАНЬ"
+      ],
+      "sticker": "Vault"
+    },
+    {
+      "type": "page",
+      "title": "ГОЛОВНА",
+      "url": "/",
+      "steps": [
+        {
+          "shot": "home",
+          "seconds": 1.4,
+          "focus": [
+            720,
+            300
+          ],
+          "stickers": [
+            {
+              "sprite": "star",
+              "at": "bl"
+            }
+          ]
+        },
+        {
+          "shot": "home",
+          "seconds": 1.9,
+          "focus": [
+            720,
+            300
+          ],
+          "lift": [
+            [
+              288,
+              68,
+              643,
+              370
+            ],
+            [
+              943,
+              68,
+              456,
+              370
+            ]
+          ]
+        },
+        {
+          "shot": "home",
+          "seconds": 1.6,
+          "focus": [
+            742,
+            590
+          ],
+          "zoom": 1.55,
+          "stickers": [
+            {
+              "text": "ШВИДКІ ДІЇ",
+              "accent": true,
+              "at": "bl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "search",
+      "title": "ПОШУК",
+      "query": "electron",
+      "select": 2,
+      "stickers": [
+        {
+          "text": "CTRL + K",
+          "accent": true,
+          "at": "tr"
+        }
+      ],
+      "results": [
+        {
+          "name": "Курс з Electron і SQLite",
+          "price": "Ідея"
+        },
+        {
+          "name": "Чекліст безпеки Electron",
+          "price": "Закладка"
+        },
+        {
+          "name": "Vite не бачить аліас @shared",
+          "price": "Фікс"
+        },
+        {
+          "name": "CSP блокує зображення",
+          "price": "Фікс"
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "title": "ДОШКИ",
+      "url": "/boards",
+      "steps": [
+        {
+          "shot": "board",
+          "seconds": 1.4,
+          "focus": [
+            720,
+            0
+          ]
+        },
+        {
+          "shot": "board",
+          "seconds": 1.2,
+          "focus": [
+            560,
+            420
+          ],
+          "zoom": 1.45,
+          "click": "urgent"
+        },
+        {
+          "shot": "board",
+          "seconds": 2.4,
+          "focus": [
+            720,
+            0
+          ],
+          "drawer": {
+            "shot": "card",
+            "element": "pane"
+          },
+          "stickers": [
+            {
+              "sprite": "check",
+              "text": "ЧЕК-ЛІСТ І ТАЙМЕР",
+              "accent": true,
+              "at": "bl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "columns",
+      "title": "БАЗА ЗНАНЬ",
+      "stickers": [
+        {
+          "sprite": "heart",
+          "at": "tr"
+        }
+      ],
+      "items": [
+        {
+          "shot": "snippets",
+          "url": "/snippets",
+          "x": 622
+        },
+        {
+          "shot": "claude",
+          "url": "/claude",
+          "x": 622
+        },
+        {
+          "shot": "fixes",
+          "url": "/fixes",
+          "x": 622
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "title": "ФІНАНСИ",
+      "url": "/finance",
+      "steps": [
+        {
+          "shot": "finance",
+          "seconds": 1.2,
+          "focus": [
+            720,
+            0
+          ]
+        },
+        {
+          "shot": "finance",
+          "seconds": 1.7,
+          "focus": [
+            720,
+            0
+          ],
+          "lift": [
+            [
+              296,
+              188,
+              211,
+              203
+            ],
+            [
+              1187,
+              188,
+              211,
+              203
+            ]
+          ]
+        },
+        {
+          "shot": "finance",
+          "seconds": 1.8,
+          "focus": "chart",
+          "zoom": 1.28,
+          "stickers": [
+            {
+              "sprite": "bolt",
+              "text": "ДОХОДИ ЗА РІК",
+              "accent": true,
+              "at": "tr"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "title": "КАЛЕНДАР",
+      "url": "/calendar",
+      "steps": [
+        {
+          "shot": "calendar",
+          "seconds": 1.1,
+          "focus": [
+            720,
+            0
+          ],
+          "slide": true
+        },
+        {
+          "shot": "calendar",
+          "seconds": 1.6,
+          "focus": [
+            804,
+            260
+          ],
+          "zoom": 1.4,
+          "stickers": [
+            {
+              "text": "ДЕДЛАЙНИ Й ПЛАТЕЖІ",
+              "x": 1300,
+              "y": 850
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "title": "ДВІ ТЕМИ",
+      "url": "/",
+      "steps": [
+        {
+          "shot": "home",
+          "seconds": 1.0,
+          "focus": [
+            720,
+            0
+          ],
+          "slide": true
+        },
+        {
+          "shot": "home-light",
+          "seconds": 1.8,
+          "focus": [
+            720,
+            0
+          ],
+          "slide": true,
+          "stickers": [
+            {
+              "sprite": "star",
+              "at": "tr"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "stats",
+      "title": "ПІД КАПОТОМ",
+      "items": [
+        {
+          "value": "SQLite",
+          "label": "локальна база",
+          "sprite": "check"
+        },
+        {
+          "value": "FTS5",
+          "label": "пошук по тексту",
+          "sprite": "bolt"
+        },
+        {
+          "value": "Electron",
+          "label": "застосунок Windows",
+          "sprite": "star"
+        }
+      ]
+    },
+    {
+      "type": "logo",
+      "text": "Vault",
+      "line": "Особиста база знань розробника",
+      "stickers": [
+        {
+          "sprite": "star",
+          "x": 170,
+          "y": 190,
+          "delay": 70
+        },
+        {
+          "sprite": "heart",
+          "x": 1590,
+          "y": 760,
+          "delay": 84
+        }
+      ]
+    }
+  ],
+  "cover": {
+    "desktop": "home"
+  }
+}

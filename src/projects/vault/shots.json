@@ -1,0 +1,138 @@
+{
+  "home": {
+    "file": "vault/shots/home.jpeg",
+    "width": 1440,
+    "height": 900,
+    "dpr": 2,
+    "hotspots": {
+      "tasks": {
+        "x": 288,
+        "y": 68,
+        "w": 643,
+        "h": 370
+      },
+      "events": {
+        "x": 943,
+        "y": 68,
+        "w": 456,
+        "h": 370
+      },
+      "search": {
+        "x": 372,
+        "y": 12,
+        "w": 308,
+        "h": 21
+      }
+    }
+  },
+  "search": {
+    "file": "vault/shots/search.jpeg",
+    "width": 1440,
+    "height": 900,
+    "dpr": 2,
+    "hotspots": {
+      "palette": {
+        "x": 400,
+        "y": 126,
+        "w": 640,
+        "h": 567
+      }
+    }
+  },
+  "board": {
+    "file": "vault/shots/board.jpeg",
+    "width": 1440,
+    "height": 900,
+    "dpr": 2,
+    "hotspots": {
+      "urgent": {
+        "x": 318,
+        "y": 410,
+        "w": 216,
+        "h": 35
+      }
+    }
+  },
+  "card": {
+    "file": "vault/shots/card.jpeg",
+    "width": 1440,
+    "height": 900,
+    "dpr": 2,
+    "hotspots": {
+      "pane": {
+        "x": 870,
+        "y": 48,
+        "w": 560,
+        "h": 842
+      }
+    }
+  },
+  "snippets": {
+    "file": "vault/shots/snippets.jpeg",
+    "width": 1440,
+    "height": 900,
+    "dpr": 2,
+    "hotspots": {}
+  },
+  "claude": {
+    "file": "vault/shots/claude.jpeg",
+    "width": 1440,
+    "height": 900,
+    "dpr": 2,
+    "hotspots": {}
+  },
+  "fixes": {
+    "file": "vault/shots/fixes.jpeg",
+    "width": 1440,
+    "height": 900,
+    "dpr": 2,
+    "hotspots": {}
+  },
+  "finance": {
+    "file": "vault/shots/finance.jpeg",
+    "width": 1440,
+    "height": 900,
+    "dpr": 2,
+    "hotspots": {
+      "received": {
+        "x": 296,
+        "y": 188,
+        "w": 211,
+        "h": 203
+      },
+      "profit": {
+        "x": 1187,
+        "y": 188,
+        "w": 211,
+        "h": 203
+      },
+      "chart": {
+        "x": 296,
+        "y": 403,
+        "w": 1102,
+        "h": 370
+      }
+    }
+  },
+  "calendar": {
+    "file": "vault/shots/calendar.jpeg",
+    "width": 1440,
+    "height": 900,
+    "dpr": 2,
+    "hotspots": {}
+  },
+  "home-light": {
+    "file": "vault/shots/home-light.jpeg",
+    "width": 1440,
+    "height": 900,
+    "dpr": 2,
+    "hotspots": {
+      "tasks": {
+        "x": 288,
+        "y": 68,
+        "w": 643,
+        "h": 370
+      }
+    }
+  }
+}

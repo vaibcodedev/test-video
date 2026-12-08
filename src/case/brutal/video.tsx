@@ -745,7 +745,8 @@ const Intro: React.FC<{ section: Of<"intro">; length: number }> = ({
               padding: "6px 60px 14px",
               fontFamily: POSTER,
               fontWeight: 900,
-              fontSize: Math.min(250, 3000 / longest),
+              // Довге слово зменшується, щоб наліпки не налазили на блоки.
+              fontSize: Math.min(250, 1760 / longest),
               lineHeight: 1,
               whiteSpace: "nowrap",
               rotate: `${look.tilt}deg`,
@@ -894,7 +895,14 @@ const Card: React.FC = () => {
     <AbsoluteFill style={{ background: accent }}>
       {desktop ? (
         <div
-          style={{ ...panel, left: 100, top: 100, width: 1300, height: 800 }}
+          style={{
+            ...panel,
+            // Без телефона (настільний застосунок) вікно стає по центру.
+            left: mobile ? 100 : 147,
+            top: 100,
+            width: 1300,
+            height: 800,
+          }}
         >
           {screen(desktop, 1288, 788)}
         </div>
